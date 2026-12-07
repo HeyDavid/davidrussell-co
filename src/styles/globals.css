@@ -64,7 +64,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* ─── HEADER (runhead) ─── */
 .runhead{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .runhead-inner{max-width:var(--max);margin:0 auto;padding:14px var(--pad) 10px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.runhead-brand{display:flex;align-items:center;border:0}
+.runhead-brand{display:flex;align-items:center;border:0;position:relative}
+.runhead-brand .dr-ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .runhead-brand img{height:clamp(56px,8vw,84px);width:auto;object-fit:contain}
 .levelrule{height:4px;background:linear-gradient(90deg,var(--accent) 0 220px,var(--line-soft) 220px 100%)}
 .runhead nav{position:relative;display:flex;align-items:center;gap:clamp(14px,2.6vw,30px);font-family:var(--disp);font-weight:700;font-size:16.5px;padding-bottom:10px}
