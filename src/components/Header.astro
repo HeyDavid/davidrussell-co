@@ -11,6 +11,47 @@ const current =
   <div class="runhead-inner">
     <a href="/" class="runhead-brand" aria-label="David Russell, home">
       <img class="dr-sig" src="/assets/signature-2026.png" alt="" width="141" height="84" decoding="async">
+      <script is:inline>
+        /* The signature inks itself in once, on the first page of a visit, then rests.
+           Reduced motion, a repeat page, no JS or a slow load: the still signature, as before. */
+        (function(){
+          var img=document.currentScript&&document.currentScript.previousElementSibling;
+          if(!img||!window.fetch||!window.Promise||!("animate" in Element.prototype)) return;
+          try{ if(sessionStorage.getItem("dr-sig-inked")) return; sessionStorage.setItem("dr-sig-inked","1"); }catch(e){ return; }
+          if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var done=false, svg=null;
+          function rest(){ if(done) return; done=true; img.style.visibility=""; if(svg){ var a=svg.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}); a.onfinish=function(){ svg.remove(); }; } }
+          img.style.visibility="hidden";
+          var bail=setTimeout(rest,2500);
+          fetch("/assets/signature-ink.json").then(function(r){ return r.json(); }).then(function(data){
+            var S=data.strokes;
+            return Promise.all(S.map(function(s){ var i=new Image(); i.src=s.src; return i.decode?i.decode().catch(function(){}):null; })).then(function(){ return data; });
+          }).then(function(data){
+            if(done) return;
+            clearTimeout(bail);
+            var S=data.strokes, vb=data.vb, ns="http://www.w3.org/2000/svg", m="", g="";
+            S.forEach(function(s,i){
+              m+='<mask id="dri'+i+'" maskUnits="userSpaceOnUse" x="'+(vb[0]-60)+'" y="'+(vb[1]-60)+'" width="'+(vb[2]+120)+'" height="'+(vb[3]+120)+'"><path d="'+s.d+'" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/></mask>';
+              g+='<image href="'+s.src+'" x="'+s.x+'" y="'+s.y+'" width="'+s.w+'" height="'+s.h+'" preserveAspectRatio="none" mask="url(#dri'+i+')"/>';
+            });
+            svg=document.createElementNS(ns,"svg");
+            svg.setAttribute("viewBox",vb.join(" ")); svg.setAttribute("class","dr-ink"); svg.setAttribute("aria-hidden","true");
+            svg.innerHTML="<defs>"+m+"</defs>"+g;
+            img.parentNode.insertBefore(svg,img.nextSibling);
+            var total=2500, gap=45, sum=0; S.forEach(function(s){ sum+=s.l; });
+            var k=(total-S.length*60-(S.length-1)*gap)/sum, t=120;
+            svg.querySelectorAll("mask path").forEach(function(p,i){
+              var s=S[i], L=s.l+2;
+              if(i){ var a=S[i-1].e; t+=gap+Math.sqrt(Math.pow(a[0]-s.s[0],2)+Math.pow(a[1]-s.s[1],2))*0.02; }
+              var dur=s.dot?110:60+s.l*k;
+              p.style.strokeDasharray=L+" "+(L+400);
+              p.animate([{strokeDashoffset:L+90},{strokeDashoffset:0}],{delay:t,duration:dur,easing:"cubic-bezier(.42,.08,.36,1)",fill:"both"});
+              t+=dur;
+            });
+            setTimeout(rest,t+60);
+          }).catch(rest);
+        })();
+      </script>
     </a>
     <button class="rh-menu" id="rh-menu" type="button" aria-label="Open menu" aria-controls="rh-nav" aria-expanded="false"><span class="ic" aria-hidden="true"></span></button>
     <nav id="rh-nav" aria-label="Primary" data-current={current}>
