@@ -12,7 +12,7 @@ const ENDPOINT = "";
 <section class="subbox" data-endpoint={ENDPOINT} data-loc={location} aria-labelledby={`sub-h-${location}`}>
   <div class="subbox-copy">
     <h2 class="sub-h" id={`sub-h-${location}`}>Things I’m trying</h2>
-    <p>Short notes on the AI tools, ideas and experiments I’m trying, plus new essays. Sent when there’s something worth sending, and you can leave anytime.</p>
+    <p>An occasional email about what I’m building, trying and figuring out, plus new essays. No schedule, and you can leave anytime.</p>
   </div>
   <form class="subform" novalidate>
     <label class="sr" for={`sub-email-${location}`}>Email address</label>
@@ -44,14 +44,14 @@ const ENDPOINT = "";
 </script>
 
 <style>
-  .subbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
-  .subbox h2.sub-h{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(26px,2.8vw,36px);line-height:1.1}
+  .subbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,3.4vw,40px) 0 0;border-top:1px solid var(--line)}
+  .subbox h2.sub-h{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.2vw,28px);line-height:1.15}
   .subbox-copy p{margin-top:10px;color:var(--dim);font-size:17px;max-width:42ch}
   .subform{display:flex;flex-wrap:wrap;gap:10px}
-  .subform input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);transition:border-color .3s var(--ease)}
+  .subform input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);transition:border-color .3s var(--ease)}
   .subform input::placeholder{color:var(--faint)}
   .subform input:focus{outline:none;border-color:var(--accent)}
-  .subform button{font:inherit;font-weight:600;font-size:16px;padding:14px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:background .3s var(--ease)}
+  .subform button{font:inherit;font-weight:600;font-size:16px;padding:14px 24px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:background .3s var(--ease)}
   .subform button:hover{background:var(--accent-deep)}
   .subform button:disabled{opacity:.6;cursor:default}
   .subnote{flex-basis:100%;font-size:14.5px;color:var(--dim);min-height:1.4em}

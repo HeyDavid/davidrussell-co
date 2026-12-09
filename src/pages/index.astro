@@ -17,14 +17,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const ventures = [
   { name: "Let’s Chat", url: "https://letschatmarketing.com", domain: "letschatmarketing.com", mark: "letschat",
-    desc: "The AI front desk system for local businesses: the phone, the reviews, the follow-up texts, the monthly report.", status: "On real phone lines today",
-    extra: { label: "Hear a sample call", url: "https://letschatmarketing.com/plumbers/#demo" } },
+    desc: "Websites and Google listings for local businesses, fixed and then kept working.", status: "Marketing company" },
   { name: "Cura", url: "https://curadental.co", domain: "curadental.co", mark: "cura",
-    desc: "The same front desk, built for dental practices, with the website and review engine around it.", status: "Dental product" },
+    desc: "An AI front desk built for dental practices.", status: "On hold for now" },
   { name: "ScamCapital", url: "https://scamcapital.com", domain: "scamcapital.com", mark: "scamcapital",
-    desc: "Plain-English case files on how specific scams work, step by step.", status: "Live case directory" },
+    desc: "Plain-English case files on how specific scams work, step by step.", status: "Live directory" },
   { name: "Computer Input", url: "https://computerinput.com", domain: "computerinput.com", mark: "computerinput",
-    desc: "My parents’ cabling and networking firm. I run the marketing and Jackie, their AI receptionist.", status: "Family business, 40 years in" },
+    desc: "My parents’ cabling and networking firm. I run the marketing and Jackie, their AI receptionist.", status: "Family business" },
 ];
 
 const title = "David Russell · small, useful companies";
@@ -41,11 +40,11 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
 
     <section class="hero" id="top">
       <div class="hero-copy">
-        <h1>Hi, I’m David. I run a marketing company and write about AI and living well.</h1>
-        <p class="intro">I live in South Florida and run Let’s Chat Marketing, which builds websites and marketing systems for local businesses. Here I write about what AI changes about thinking, work and money, and share what I’m trying along the way.</p>
+        <h1>Hi, I’m David.</h1>
+        <p class="lede">I run a marketing company and write about AI, work and living well.</p>
+        <p class="intro">I live in South Florida, where I run Let’s Chat Marketing and build small companies. Here I think out loud about what AI changes, and share what I’m trying along the way.</p>
         <div class="hero-links">
-          {latest && <a class="btn" href={`/writing/${latest.id}/`} data-umami-event="hero_read_click">Read the latest essay <span class="arr" aria-hidden="true">&rarr;</span></a>}
-          <a class="ulink" href="#work-with-me" data-umami-event="work_cta_click" data-umami-event-location="hero">Work with me</a>
+          {latest && <a class="btn" href={`/writing/${latest.id}/`} data-umami-event="hero_read_click">Read “{latest.data.title}” <span class="arr" aria-hidden="true">&rarr;</span></a>}
         </div>
       </div>
       <figure class="hero-img">
@@ -54,7 +53,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
     </section>
 
     {posts.length > 0 && <section class="sec writing" id="writing"><div class="wrap">
-      <div class="sechead"><div><h2>Latest writing</h2><p>Essays on AI and taste, economics in the age of AI, meditation as a secular ethic, and where the world is heading by 2030.</p></div><a class="ulink" href="/writing/">All writing</a></div>
+      <div class="sechead"><div><h2>Latest writing</h2><p>Essays on AI and taste, money in the age of AI, meditation, and where things are heading.</p></div><a class="ulink" href="/writing/">All writing</a></div>
       <ol class="posts">
         {posts.map((post) => (
           <li><a href={`/writing/${post.id}/`} data-umami-event="post_click">
@@ -68,12 +67,12 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
       <div class="sub-wrap"><Subscribe location="home" /></div>
     </div></section>}
 
-    <section class="sec work" id="work-with-me"><div class="wrap">
+    <section class="sec offers-sec" id="work-with-me"><div class="wrap">
       <div class="sechead reveal"><div><h2>Work with me</h2><p>Two ways to hire me. Both start with a short call about what the work needs to do.</p></div></div>
       <div class="offers">
         <a class="offer reveal" href="/work-with-me/marketing/" data-umami-event="offer_click" data-umami-event-offer="marketing">
-          <span class="o-name">Marketing that brings in work</span>
-          <span class="o-desc">Websites, funnels and the follow-up underneath them for service businesses, with reporting that shows whether it is working.</span>
+          <span class="o-name">Marketing for local businesses</span>
+          <span class="o-desc">Websites, Google listings and follow-up with customers, done for you through Let’s Chat Marketing.</span>
           <span class="o-go">How it works <span aria-hidden="true">&rarr;</span></span>
         </a>
         <a class="offer reveal" href="/work-with-me/websites/" data-umami-event="offer_click" data-umami-event-offer="websites">
@@ -85,7 +84,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
     </div></section>
 
     <section class="sec ventures" id="ventures"><div class="wrap">
-      <div class="sechead reveal"><div><h2>What I run</h2><p>The companies I build and run, plus the family business I market.</p></div></div>
+      <div class="sechead reveal"><div><h2>What I’m building</h2><p>The companies I build and run, plus the family business I market.</p></div></div>
       <ul class="vlist">
         {ventures.map((v) => (
           <li class={`reveal${v.mark === "computerinput" ? " family" : ""}`}>
@@ -96,7 +95,6 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
               <span class="v-desc">{v.desc}</span>
               <span class="v-go">{v.domain} <span aria-hidden="true">&rarr;</span></span>
             </a>
-            {v.extra && <a class="v-extra ulink" href={v.extra.url} data-umami-event="lab_click" data-umami-event-project="letschat-sample">{v.extra.label}</a>}
           </li>
         ))}
       </ul>
@@ -107,7 +105,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
       <div class="about-copy reveal">
         <h2>About</h2>
         <p class="first">I’m David, a solo operator in South Florida. I grew a Wix site into a marketplace doing $400K+ a year, sold it, and spent a decade doing marketing across dozens of industries.</p>
-        <p>Now I build small, useful companies and write about the work. If you need marketing or a website that has to earn its keep, we should talk.</p>
+        <p>Now I build small, useful companies and write about the work. If you need marketing or a website that brings in work, we should talk.</p>
         <div class="links"><a class="btn" href="/work-with-me/marketing/" data-umami-event="work_cta_click" data-umami-event-location="about">How to work with me <span class="arr" aria-hidden="true">&rarr;</span></a><a class="ulink" href="/background/">The longer version</a></div>
       </div>
     </div></section>
@@ -119,12 +117,13 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
 <style>
   .home .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
   .home h1,.home h2{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);line-height:1.02}
-  .home h2{font-size:clamp(34px,4.6vw,58px)}
+  .home h2{font-size:clamp(30px,3.2vw,42px)}
 
   /* ── HERO: who he is and what he writes about, with the photo in a supporting frame ── */
-  .hero{max-width:var(--max);margin:0 auto;padding:clamp(8px,2vw,24px) var(--pad) clamp(40px,6vw,80px);display:grid;gap:clamp(28px,5vw,72px);align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-  .hero h1{font-size:clamp(40px,5.2vw,76px);line-height:1.04;max-width:15ch}
-  .intro{margin-top:24px;font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--ink-soft);max-width:44ch}
+  .hero{max-width:var(--max);margin:0 auto;padding:clamp(8px,2vw,24px) var(--pad) clamp(40px,5vw,64px);display:grid;gap:clamp(28px,5vw,72px);align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .hero h1{font-size:clamp(44px,4.6vw,64px);line-height:1.02}
+  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(24px,2.3vw,32px);line-height:1.22;color:var(--ink);max-width:22ch}
+  .intro{margin-top:22px;font-size:clamp(17px,1.4vw,18.5px);line-height:1.65;color:var(--ink-soft);max-width:44ch}
   .hero-links{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:32px}
   .hero-img{margin:0;position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/5;background:var(--bg2);box-shadow:0 30px 70px -40px rgba(0,0,0,.75)}
   .hero-img::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);z-index:1}
@@ -138,7 +137,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   }
 
   /* ── sections ── */
-  .sec .wrap{padding-block:clamp(44px,6vw,88px)}
+  .sec .wrap{padding-block:clamp(40px,5vw,72px)}
   .writing .wrap{padding-top:0}
   .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
   .sechead p{color:var(--dim);max-width:44ch;font-size:16.5px}
@@ -147,18 +146,17 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   /* writing */
   .posts{list-style:none}
   .posts li{border-bottom:1px solid var(--line-soft)}
-  .posts a{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;column-gap:clamp(20px,4vw,56px);row-gap:6px;padding:clamp(24px,3vw,36px) 0;align-items:baseline}
-  .p-meta{grid-column:1;grid-row:1 / span 2;font-size:14.5px;color:var(--faint)}
+  .posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:8px;padding:clamp(24px,3vw,32px) 0;align-items:baseline}
+  .p-meta{grid-column:1;font-size:14.5px;color:var(--faint)}
   .p-meta::first-letter{text-transform:uppercase}
-  .p-title{grid-column:2;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(26px,3vw,38px);line-height:1.1;color:var(--ink);transition:color .35s var(--ease)}
-  .p-desc{grid-column:2;color:var(--dim);max-width:58ch;font-size:17px}
-  .p-go{grid-column:3;grid-row:1;font-size:22px;color:var(--dim);transform:translateX(-6px);opacity:0;transition:transform .45s var(--ease),opacity .45s var(--ease)}
+  .p-title{grid-column:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(26px,2.6vw,34px);line-height:1.12;color:var(--ink);transition:color .35s var(--ease)}
+  .p-desc{grid-column:1;color:var(--dim);max-width:58ch;font-size:17px}
+  .p-go{grid-column:2;grid-row:2;font-size:22px;color:var(--dim);transform:translateX(-6px);opacity:0;transition:transform .45s var(--ease),opacity .45s var(--ease)}
   .posts a:hover .p-title{color:var(--accent)}
   .posts a:hover .p-go{transform:none;opacity:1;color:var(--accent)}
-  @media (max-width:720px){.posts a{grid-template-columns:minmax(0,1fr)}.p-meta,.p-title,.p-desc{grid-column:1;grid-row:auto}.p-go{display:none}}
+  @media (max-width:720px){.posts a{grid-template-columns:minmax(0,1fr)}.p-go{display:none}}
 
   /* ventures: editorial rows on a raised field that runs edge to edge */
-  .ventures{background:var(--bg2)}
   .vlist{list-style:none;margin-top:8px}
   .vlist li{position:relative;border-bottom:1px solid var(--line)}
   .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) minmax(0,210px);column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
@@ -182,18 +180,19 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
 
   .sechead>div{display:grid;gap:8px}
   .sechead>div p{max-width:60ch}
-  .sub-wrap{margin-top:clamp(36px,5vw,56px)}
+  .sub-wrap{margin-top:0}
+  .posts li:last-child{border-bottom:0}
 
   /* work with me */
-  .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,40px)}
-  .offer{display:grid;align-content:start;gap:12px;padding:clamp(26px,3vw,36px);border:1px solid var(--line);border-radius:20px;background:var(--bg);transition:border-color .45s var(--ease),transform .45s var(--ease),background .45s var(--ease)}
-  .offer:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .o-name{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,30px);line-height:1.15}
-  .o-desc{color:var(--dim);font-size:17px;max-width:46ch}
-  .o-go{margin-top:8px;font-weight:600;font-size:15.5px;color:var(--accent)}
+  .offers{display:grid}
+  .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;column-gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,30px) 0;border-bottom:1px solid var(--line)}
+  .o-name{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(22px,2vw,28px);line-height:1.15;transition:color .35s var(--ease)}
+  .offer:hover .o-name{color:var(--accent)}
+  .o-desc{color:var(--dim);font-size:17px;max-width:48ch}
+  .o-go{font-weight:600;font-size:15.5px;color:var(--accent);white-space:nowrap}
   .o-go span{display:inline-block;transition:transform .35s var(--ease)}
   .offer:hover .o-go span{transform:translateX(3px)}
-  @media (max-width:760px){.offers{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr);row-gap:8px}.o-go{margin-top:4px}}
 
   /* about */
   .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}

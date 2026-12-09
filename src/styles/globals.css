@@ -8,7 +8,7 @@
 :root{
   color-scheme:dark;
   --bg:#0A1424; --bg2:#0F1D33; --bg3:#162843; --glass:rgba(10,20,36,.94);
-  --ink:#E7EDF7; --ink-soft:#C5D0E2; --dim:#9CACC6; --faint:#7888A3;
+  --ink:#E7EDF7; --ink-soft:#C5D0E2; --dim:#AAB8CF; --faint:#8C9BB5;
   --line:rgba(231,237,247,.2); --line-soft:rgba(231,237,247,.1); --line-strong:rgba(231,237,247,.34);
   --accent:#AFC3FF; --accent-deep:#93ADFF; --on-accent:#0A1424;
   --band:#060D19; --band-ink:#E7EDF7; --band-dim:#9CACC6; --band-line:rgba(231,237,247,.14);
