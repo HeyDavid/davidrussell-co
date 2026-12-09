@@ -177,14 +177,14 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   html[data-look=field] .ventures{background:var(--band);color:var(--band-ink);--ink:var(--band-ink);--dim:var(--band-dim);--faint:var(--band-dim);--line:var(--band-line);--line-soft:var(--band-line);--accent:#B6C49B;--sig:var(--band-ink)}
   .vlist{list-style:none;margin-top:8px}
   .vlist li{position:relative;border-bottom:1px solid var(--line)}
-  .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) auto;column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
+  .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) minmax(0,210px);column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
   .v-mark{grid-column:1;grid-row:1 / span 2;align-self:center;width:40px;height:40px;background:var(--dim);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .45s var(--ease)}
   .v-main:hover .v-mark{background:var(--accent)}
   .v-name{grid-column:2;grid-row:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,32px);line-height:1.1;transition:color .35s var(--ease)}
   .v-main:hover .v-name{color:var(--accent)}
   .v-st{grid-column:2;grid-row:2;font-size:14.5px;color:var(--faint)}
   .v-desc{grid-column:3;grid-row:1 / span 2;color:var(--dim);font-size:17px;max-width:48ch;align-self:center}
-  .v-go{grid-column:4;grid-row:1 / span 2;align-self:center;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .v-go{grid-column:4;grid-row:1 / span 2;align-self:center;justify-self:end;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
   .v-go span{display:inline-block;transition:transform .35s var(--ease)}
   .v-main:hover .v-go span{transform:translateX(3px)}
   .v-extra{display:inline-block;margin:-10px 0 clamp(22px,3vw,30px) calc(40px + clamp(16px,2.6vw,40px));font-size:15px}
@@ -192,7 +192,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   .vlist li.family::before{content:"";display:block;height:clamp(18px,2.4vw,28px);border-bottom:1px solid var(--line);margin-bottom:-1px}
   @media (max-width:900px){
     .v-main{grid-template-columns:40px minmax(0,1fr);row-gap:6px}
-    .v-desc,.v-go{grid-column:2;grid-row:auto}
+    .v-desc,.v-go{grid-column:2;grid-row:auto;justify-self:start}
     .v-desc{margin-top:8px}
   }
 
