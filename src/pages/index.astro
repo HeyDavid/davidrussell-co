@@ -82,15 +82,17 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   }
 
   /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
-  .scene-img{position:absolute;inset:-24px;transform:translate3d(var(--mx,0),var(--my,0),0)}
+  /* the art is held to the screen's height and pinned right; its sky carries on to the left
+     as a matching gradient (sampled from the image), so wide screens never crop the scene */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#02133e 0%,#05194b 16%,#071f5b 32%,#0a276b 48%,#103178 59%,#26407f 65.5%,#0c2a47 67.5%,#0a2140 100%)}
+  .scene-img{position:absolute;top:-24px;bottom:-24px;right:-24px;height:calc(100% + 48px);aspect-ratio:1672/941;transform:translate3d(var(--mx,0),var(--my,0),0);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
   .scene-img img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
   html.motion .scene-img img{animation:drift 48s ease-in-out infinite alternate,fadein 1.6s var(--ease) both}
   @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .scene-shade{position:absolute;inset:0;background:
     linear-gradient(90deg,rgba(8,14,40,.55) 0%,rgba(8,14,40,.35) 36%,rgba(8,14,40,0) 52%),
-    linear-gradient(0deg,rgba(6,13,25,.88) 0%,rgba(6,13,25,.4) 16%,rgba(6,13,25,0) 30%),
+    linear-gradient(0deg,rgba(6,13,25,.94) 0%,rgba(6,13,25,.78) 14%,rgba(6,13,25,.3) 26%,rgba(6,13,25,0) 36%),
     linear-gradient(180deg,rgba(6,13,25,.6) 0%,rgba(6,13,25,0) 22%)}
 
   :global(.page:has(main.one) .mast){position:relative;z-index:4}
@@ -123,7 +125,7 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     .scene{position:absolute;height:100%}
     .scene-shade{background:
       linear-gradient(180deg,rgba(10,20,36,.5) 0%,rgba(10,20,36,0) 16%,rgba(10,20,36,0) 30%,rgba(10,20,36,.92) 46%,rgba(10,20,36,.98) 100%)}
-    .scene-img{inset:0 0 auto 0;height:52svh}
+    .scene-img{inset:0 0 auto 0;width:100%;height:52svh;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
     .scene-img img{object-position:78% 50%}
     .one{grid-template-rows:auto auto auto;align-content:end;padding-top:26svh;row-gap:22px}
     .one-sub{margin-top:22px}
