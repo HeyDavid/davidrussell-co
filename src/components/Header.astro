@@ -1,5 +1,4 @@
 ---
-// Current section for the nav slit on inner pages; the homepage sets it by scroll.
 const path = Astro.url.pathname;
 const current =
   path.startsWith("/writing") ? "writing" :
@@ -7,97 +6,48 @@ const current =
   path.startsWith("/work-with-me") ? "work" : "";
 ---
 
-<header class="runhead" id="runhead">
-  <div class="runhead-inner">
-    <a href="/" class="runhead-brand" aria-label="David Russell, home">
-      <img class="dr-sig" src="/assets/signature-2026.png" alt="" width="141" height="84" decoding="async">
+<header class="mast" id="mast">
+  <div class="mast-in">
+    <a href="/" class="mast-brand" aria-label="David Russell, home">
+      <span class="sig" data-sig="header"><span class="sig-still"></span></span>
       <script is:inline>
-        /* The signature inks itself in once, on the first page of a visit, then rests.
-           Reduced motion, a repeat page, no JS or a slow load: the still signature, as before. */
+        /* first page of a visit: hide the still signature before paint so ink.js can draw it in */
         (function(){
-          var img=document.currentScript&&document.currentScript.previousElementSibling;
-          if(!img||!window.fetch||!window.Promise||!("animate" in Element.prototype)) return;
+          var el=document.currentScript&&document.currentScript.previousElementSibling;
+          if(!el||!document.documentElement.classList.contains("motion")) return;
           try{ if(sessionStorage.getItem("dr-sig-inked")) return; sessionStorage.setItem("dr-sig-inked","1"); }catch(e){ return; }
-          if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          var done=false, svg=null;
-          function rest(){ if(done) return; done=true; img.style.visibility=""; if(svg){ var a=svg.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}); a.onfinish=function(){ svg.remove(); }; } }
-          img.style.visibility="hidden";
-          var bail=setTimeout(rest,2500);
-          fetch("/assets/signature-ink.json").then(function(r){ return r.json(); }).then(function(data){
-            var S=data.strokes;
-            return Promise.all(S.map(function(s){ var i=new Image(); i.src=s.src; return i.decode?i.decode().catch(function(){}):null; })).then(function(){ return data; });
-          }).then(function(data){
-            if(done) return;
-            clearTimeout(bail);
-            var S=data.strokes, vb=data.vb, ns="http://www.w3.org/2000/svg", m="", g="";
-            S.forEach(function(s,i){
-              m+='<mask id="dri'+i+'" maskUnits="userSpaceOnUse" x="'+(vb[0]-60)+'" y="'+(vb[1]-60)+'" width="'+(vb[2]+120)+'" height="'+(vb[3]+120)+'"><path d="'+s.d+'" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/></mask>';
-              g+='<image href="'+s.src+'" x="'+s.x+'" y="'+s.y+'" width="'+s.w+'" height="'+s.h+'" preserveAspectRatio="none" mask="url(#dri'+i+')"/>';
-            });
-            svg=document.createElementNS(ns,"svg");
-            svg.setAttribute("viewBox",vb.join(" ")); svg.setAttribute("class","dr-ink"); svg.setAttribute("aria-hidden","true");
-            svg.innerHTML="<defs>"+m+"</defs>"+g;
-            img.parentNode.insertBefore(svg,img.nextSibling);
-            var total=2500, gap=45, sum=0; S.forEach(function(s){ sum+=s.l; });
-            var k=(total-S.length*60-(S.length-1)*gap)/sum, t=120;
-            svg.querySelectorAll("mask path").forEach(function(p,i){
-              var s=S[i], L=s.l+2;
-              if(i){ var a=S[i-1].e; t+=gap+Math.sqrt(Math.pow(a[0]-s.s[0],2)+Math.pow(a[1]-s.s[1],2))*0.02; }
-              var dur=s.dot?110:60+s.l*k;
-              p.style.strokeDasharray=L+" "+(L+400);
-              p.animate([{strokeDashoffset:L+90},{strokeDashoffset:0}],{delay:t,duration:dur,easing:"cubic-bezier(.42,.08,.36,1)",fill:"both"});
-              t+=dur;
-            });
-            setTimeout(rest,t+60);
-          }).catch(rest);
+          el.classList.add("pre");
+          setTimeout(function(){ if(!el.classList.contains("inking")&&!el.classList.contains("done")){ el.classList.remove("pre"); } },3200);
         })();
       </script>
     </a>
-    <button class="rh-menu" id="rh-menu" type="button" aria-label="Open menu" aria-controls="rh-nav" aria-expanded="false"><span class="ic" aria-hidden="true"></span></button>
-    <nav id="rh-nav" aria-label="Primary" data-current={current}>
-      <a href="/writing/" data-sec="writing" class={current === "writing" ? "active" : ""}>Writing</a>
-      <a href="/#ventures" data-sec="ventures">Ventures</a>
-      <a href="/background/" data-sec="about" class={current === "about" ? "active" : ""}>About</a>
-      <a href="/work-with-me/marketing/" data-sec="work" class={"cta" + (current === "work" ? " active" : "")}>Work with me</a>
-      <span class="slit" aria-hidden="true"></span>
+    <button class="mast-menu" id="mast-menu" type="button" aria-label="Open menu" aria-controls="mast-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+    <nav id="mast-nav" aria-label="Primary">
+      <a href="/writing/" class={current === "writing" ? "on" : ""}>Writing</a>
+      <a href="/#ventures">Ventures</a>
+      <a href="/background/" class={current === "about" ? "on" : ""}>About</a>
+      <a href="/work-with-me/marketing/" class={"cta" + (current === "work" ? " on" : "")}>Work with me</a>
     </nav>
   </div>
-  <div class="levelrule" aria-hidden="true"></div>
 </header>
 
 <script is:inline>
   (function(){
-    var m=document.getElementById("rh-menu");
-    var n=document.getElementById("rh-nav");
+    var d=document.documentElement, m=document.getElementById("mast-menu"), n=document.getElementById("mast-nav"), h=document.getElementById("mast");
     if(m&&n){
       function set(open){ m.classList.toggle("open",open); n.classList.toggle("open",open); m.setAttribute("aria-expanded",String(open)); m.setAttribute("aria-label",open?"Close menu":"Open menu"); }
       m.addEventListener("click",function(){ set(!n.classList.contains("open")); });
       n.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ set(false); }); });
       document.addEventListener("keydown",function(e){ if(e.key==="Escape") set(false); });
     }
-    /* yellow slit settles under the current section (sections render after this script, so wait for the DOM) */
-    if(!n) return;
-    function initSlit(){
-    var slit=n.querySelector(".slit"), links=Array.prototype.slice.call(n.querySelectorAll("a[data-sec]"));
-    function place(sec){
-      var a=links.filter(function(l){ return l.dataset.sec===sec && l.offsetParent; })[0];
-      if(!a||!slit){ if(slit) slit.classList.remove("on"); return; }
-      links.forEach(function(l){ l.classList.toggle("active", l===a); });
-      slit.style.width=a.offsetWidth+"px"; slit.style.transform="translateX("+a.offsetLeft+"px)"; slit.classList.add("on");
-    }
-    var current=n.dataset.current||"";
-    var isHome=location.pathname==="/";
-    if(isHome){
-      current="writing"; place(current);
-      if("IntersectionObserver" in window){
-        var map={top:"writing",ventures:"ventures",writing:"writing",about:"about"};
-        var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var id=map[e.target.id]||"writing"; if(id!==current){ current=id; place(id); } } }); },{rootMargin:"-40% 0px -55% 0px",threshold:0});
-        ["top","ventures","writing","about"].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
-      }
-    } else if(current){ place(current); }
-    window.addEventListener("resize",function(){ if(current) place(current); });
-    if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ if(current) place(current); }); }
-    }
-    if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",initSlit); } else { initSlit(); }
+    /* The large signature settles into the bar as you scroll. CSS scroll timelines do it off the main
+       thread where supported; elsewhere one passive listener sets the same progress value. */
+    if(!h) return;
+    var css=window.CSS&&CSS.supports&&CSS.supports("animation-timeline: scroll()");
+    if(css&&d.classList.contains("motion")) return;
+    var raf=0;
+    function upd(){ raf=0; var p=Math.min(1,Math.max(0,scrollY/180)); h.style.setProperty("--p",p.toFixed(3)); }
+    addEventListener("scroll",function(){ if(!raf) raf=requestAnimationFrame(upd); },{passive:true});
+    upd();
   })();
 </script>
