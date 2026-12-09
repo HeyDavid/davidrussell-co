@@ -185,14 +185,14 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
 
   /* work with me */
   .offers{display:grid}
-  .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;column-gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,30px) 0;border-bottom:1px solid var(--line)}
+  .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,200px);column-gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,30px) 0;border-bottom:1px solid var(--line)}
   .o-name{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(22px,2vw,28px);line-height:1.15;transition:color .35s var(--ease)}
   .offer:hover .o-name{color:var(--accent)}
   .o-desc{color:var(--dim);font-size:17px;max-width:48ch}
-  .o-go{font-weight:600;font-size:15.5px;color:var(--accent);white-space:nowrap}
+  .o-go{justify-self:end;font-weight:600;font-size:15.5px;color:var(--accent);white-space:nowrap}
   .o-go span{display:inline-block;transition:transform .35s var(--ease)}
   .offer:hover .o-go span{transform:translateX(3px)}
-  @media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr);row-gap:8px}.o-go{margin-top:4px}}
+  @media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr);row-gap:8px}.o-go{justify-self:start;margin-top:4px}}
 
   /* about */
   .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
