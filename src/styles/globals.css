@@ -98,16 +98,10 @@ button,input,textarea,select{font:inherit;color:inherit}
    The bar keeps one compact height; at the top of the page the signature is drawn larger
    (a transform, so nothing reflows) and settles into the bar over the first 180px of scroll. */
 .mast{position:sticky;top:0;z-index:60;margin-bottom:calc(var(--sig-h) * (var(--sig-k) - 1))}
-.mast::before{content:"";position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line-soft);opacity:var(--p,0);transition:opacity .2s linear}
+.mast::before{content:"";position:absolute;inset:0;background:var(--glass);--bf:blur(14px) saturate(1.2);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);border-bottom:1px solid var(--line-soft);opacity:clamp(0,calc(var(--p,0) * 2.2 - 1.2),1)}
 .mast-in{position:relative;max-width:var(--max);margin:0 auto;padding:14px var(--pad);display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
 .mast-brand{display:block;flex:none}
 .mast .sig{transform-origin:0 0;transform:scale(calc(var(--sig-k) - (var(--sig-k) - 1) * var(--p,0)));will-change:transform}
-@supports (animation-timeline: scroll()){
-  html.motion .mast .sig{animation:sig-settle linear both;animation-timeline:scroll(root);animation-range:0 180px}
-  html.motion .mast::before{animation:bar-in linear both;animation-timeline:scroll(root);animation-range:60px 180px;transition:none}
-  @keyframes sig-settle{from{transform:scale(var(--sig-k))}to{transform:scale(1)}}
-  @keyframes bar-in{from{opacity:0}to{opacity:1}}
-}
 .mast nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px);font-size:16px;font-weight:500;min-height:var(--sig-h)}
 .mast nav a{position:relative;color:var(--dim);padding:6px 0}
 .mast nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
@@ -266,7 +260,7 @@ html.motion .reveal.wait.in{opacity:1;transform:none}
 .foot-col a:hover{color:var(--band-ink)}
 
 /* ─── PREVIEW LOOK PICKER (preview builds only, never on the live domain) ─── */
-.lookpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(10,12,14,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);font:500 13.5px/1 system-ui,sans-serif;color:#d9dee3;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 20px)}
+.lookpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(10,12,14,.86);--bf:blur(12px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);border:1px solid rgba(255,255,255,.14);font:500 13.5px/1 system-ui,sans-serif;color:#d9dee3;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 20px)}
 .lookpick[hidden]{display:none}
 .lookpick span{padding:0 8px 0 10px;white-space:nowrap}
 .lookpick button{border:0;background:transparent;color:#d9dee3;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit}

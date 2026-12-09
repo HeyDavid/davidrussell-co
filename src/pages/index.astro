@@ -118,7 +118,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   .hero .btn{margin-top:30px}
 
   /* evergreen: the photograph fills the first screen; type sits on its shaded left side */
-  html[data-look=evergreen] .hero{max-width:none;min-height:min(92svh,980px);padding:0;margin-top:calc(var(--sig-h) * (1 - var(--sig-k)) - 72px);grid-template-columns:minmax(0,1fr);align-items:end}
+  html[data-look=evergreen] .hero{max-width:none;min-height:min(92svh,980px);padding:0;margin-top:calc(var(--sig-h) * (1 - var(--sig-k)) - var(--sig-h) - 28px);grid-template-columns:minmax(0,1fr);align-items:end}
   html[data-look=evergreen] .hero-img{grid-column:1;grid-row:1;border-radius:0;aspect-ratio:auto;height:100%;position:absolute;inset:0}
   html[data-look=evergreen] .hero-img::after{content:"";position:absolute;inset:0;background:var(--shade),linear-gradient(0deg,var(--bg) 0%,rgba(12,25,21,0) 34%)}
   html[data-look=evergreen] .hero-copy{max-width:var(--max);width:100%;margin:0 auto;padding:clamp(160px,22vh,260px) var(--pad) clamp(56px,9vh,110px)}
