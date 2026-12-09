@@ -3,7 +3,8 @@ const path = Astro.url.pathname;
 const current =
   path.startsWith("/writing") ? "writing" :
   path.startsWith("/background") || path.startsWith("/performing") ? "about" :
-  path.startsWith("/work-with-me") ? "work" : "";
+  path.startsWith("/work-with-me") ? "work" :
+  path.startsWith("/ventures") ? "ventures" : "";
 ---
 
 <header class="mast" id="mast">
@@ -24,7 +25,7 @@ const current =
     <button class="mast-menu" id="mast-menu" type="button" aria-label="Open menu" aria-controls="mast-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
     <nav id="mast-nav" aria-label="Primary">
       <a href="/writing/" class={current === "writing" ? "on" : ""}>Writing</a>
-      <a href="/#ventures">Ventures</a>
+      <a href="/ventures/" class={current === "ventures" ? "on" : ""}>Ventures</a>
       <a href="/background/" class={current === "about" ? "on" : ""}>About</a>
       <a href="/work-with-me/marketing/" class={"cta" + (current === "work" ? " on" : "")}>Work with me</a>
     </nav>

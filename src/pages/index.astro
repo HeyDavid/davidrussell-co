@@ -1,205 +1,137 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
 import Subscribe from "@/components/Subscribe.astro";
 import { getCollection } from "astro:content";
 
+/* One screen, no scrolling: who he is, the email list as the main action, and three doors
+   (latest essay, Let's Chat, work with me). Ventures, offers and the longer story have their own pages. */
 const all = await getCollection("writing", ({ data }) => !data.draft);
-const posts = all
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 5);
+const latest = all.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())[0];
 
-
-const latest = posts[0];
-const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-const ventures = [
-  { name: "Let’s Chat", url: "https://letschatmarketing.com", domain: "letschatmarketing.com", mark: "letschat",
-    desc: "Websites and Google listings for local businesses, fixed and then kept working.", status: "Marketing company" },
-  { name: "Cura", url: "https://curadental.co", domain: "curadental.co", mark: "cura",
-    desc: "An AI front desk built for dental practices.", status: "On hold for now" },
-  { name: "ScamCapital", url: "https://scamcapital.com", domain: "scamcapital.com", mark: "scamcapital",
-    desc: "Plain-English case files on how specific scams work, step by step.", status: "Live directory" },
-  { name: "Computer Input", url: "https://computerinput.com", domain: "computerinput.com", mark: "computerinput",
-    desc: "My parents’ cabling and networking firm. I run the marketing and Jackie, their AI receptionist.", status: "Family business" },
-];
-
-const title = "David Russell · small, useful companies";
-const description = "Solo operator in South Florida. I run Let’s Chat Marketing.";
+const title = "David Russell";
+const description = "David Russell runs Let’s Chat Marketing in South Florida and writes about AI, work and living well.";
 ---
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Solo operator and writer","sameAs":["https://www.linkedin.com/in/heydavidr/","https://x.com/heydavidr","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","description":"David Russell, solo operator and writer in South Florida.","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
+    <link rel="preload" as="image" href="/assets/water-edge-1536.jpg" imagesrcset="/assets/water-edge-1000.jpg 1000w, /assets/water-edge-1536.jpg 1536w" imagesizes="100vw">
+    <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://x.com/heydavidr","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
+  <div class="scene" aria-hidden="true">
+    <div class="scene-img" id="scene-img">
+      <img src="/assets/water-edge-1536.jpg" srcset="/assets/water-edge-1000.jpg 1000w, /assets/water-edge-1536.jpg 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </div>
+    <div class="scene-shade"></div>
+  </div>
+  <p class="ph-tag" hidden>Placeholder photo</p>
+
   <Header />
-  <main class="home">
+  <main class="one">
+    <div class="one-copy">
+      <h1>Hi, I’m David.</h1>
+      <p class="lede">I run a marketing company and write about AI, work and living well.</p>
+      <div class="one-sub"><Subscribe location="home" variant="hero" /></div>
+    </div>
 
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1>Hi, I’m David.</h1>
-        <p class="lede">I run a marketing company and write about AI, work and living well.</p>
-        <p class="intro">I live in South Florida, where I run Let’s Chat Marketing and build small companies. Here I think out loud about what AI changes, and share what I’m trying along the way.</p>
-        <div class="hero-links">
-          {latest && <a class="btn" href={`/writing/${latest.id}/`} data-umami-event="hero_read_click">Read “{latest.data.title}” <span class="arr" aria-hidden="true">&rarr;</span></a>}
-        </div>
-      </div>
-      <figure class="hero-img">
-        <img src="/assets/water-edge-1536.jpg" srcset="/assets/water-edge-1000.jpg 1000w, /assets/water-edge-1536.jpg 1536w" sizes="(max-width: 860px) 100vw, 46vw" alt="A man seen from behind on a seawall by the mangroves at dusk, South Florida" width="1536" height="1024" fetchpriority="high" decoding="async">
-      </figure>
-    </section>
+    <nav class="doors" aria-label="Start here">
+      {latest && <a href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
+        <span class="d-k">Latest essay</span>
+        <span class="d-t">{latest.data.title} <span class="d-a" aria-hidden="true">&rarr;</span></span>
+      </a>}
+      <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">
+        <span class="d-k">My company</span>
+        <span class="d-t">Let’s Chat Marketing <span class="d-a" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">
+        <span class="d-k">Hire me</span>
+        <span class="d-t">Work with me <span class="d-a" aria-hidden="true">&rarr;</span></span>
+      </a>
+    </nav>
 
-    {posts.length > 0 && <section class="sec writing" id="writing"><div class="wrap">
-      <div class="sechead"><div><h2>Latest writing</h2><p>Essays on AI and taste, money in the age of AI, meditation, and where things are heading.</p></div><a class="ulink" href="/writing/">All writing</a></div>
-      <ol class="posts">
-        {posts.map((post) => (
-          <li><a href={`/writing/${post.id}/`} data-umami-event="post_click">
-            <span class="p-meta">{cap(post.data.format)} · {fmt(post.data.publishDate)}{post.data.readTime ? ` · ${post.data.readTime}` : ""}</span>
-            <span class="p-title" style={`view-transition-name: vt-${post.id}`}>{post.data.title}</span>
-            {post.data.description && <span class="p-desc">{post.data.description}</span>}
-            <span class="p-go" aria-hidden="true">&rarr;</span>
-          </a></li>
-        ))}
-      </ol>
-      <div class="sub-wrap"><Subscribe location="home" /></div>
-    </div></section>}
-
-    <section class="sec offers-sec" id="work-with-me"><div class="wrap">
-      <div class="sechead reveal"><div><h2>Work with me</h2><p>Two ways to hire me. Both start with a short call about what the work needs to do.</p></div></div>
-      <div class="offers">
-        <a class="offer reveal" href="/work-with-me/marketing/" data-umami-event="offer_click" data-umami-event-offer="marketing">
-          <span class="o-name">Marketing for local businesses</span>
-          <span class="o-desc">Websites, Google listings and follow-up with customers, done for you through Let’s Chat Marketing.</span>
-          <span class="o-go">How it works <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="offer reveal" href="/work-with-me/websites/" data-umami-event="offer_click" data-umami-event-offer="websites">
-          <span class="o-name">A one-page website in a week</span>
-          <span class="o-desc">For the dog walker, the artist and the solo business. $499 to build it, $29 a month to host and keep it up.</span>
-          <span class="o-go">See the website offer <span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </div>
-    </div></section>
-
-    <section class="sec ventures" id="ventures"><div class="wrap">
-      <div class="sechead reveal"><div><h2>What I’m building</h2><p>The companies I build and run, plus the family business I market.</p></div></div>
-      <ul class="vlist">
-        {ventures.map((v) => (
-          <li class={`reveal${v.mark === "computerinput" ? " family" : ""}`}>
-            <a class="v-main" href={v.url} target="_blank" rel="noopener">
-              <span class="v-mark" aria-hidden="true" style={`--m:url(/assets/marks/${v.mark}-base.png)`}></span>
-              <span class="v-name">{v.name}</span>
-              <span class="v-st">{v.status}</span>
-              <span class="v-desc">{v.desc}</span>
-              <span class="v-go">{v.domain} <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div></section>
-
-    <section class="sec about" id="about"><div class="wrap">
-      <figure class="about-img reveal"><img src="/assets/headshot.jpg" alt="David Russell" width="1254" height="1254" loading="lazy" decoding="async"></figure>
-      <div class="about-copy reveal">
-        <h2>About</h2>
-        <p class="first">I’m David, a solo operator in South Florida. I grew a Wix site into a marketplace doing $400K+ a year, sold it, and spent a decade doing marketing across dozens of industries.</p>
-        <p>Now I build small, useful companies and write about the work. If you need marketing or a website that brings in work, we should talk.</p>
-        <div class="links"><a class="btn" href="/work-with-me/marketing/" data-umami-event="work_cta_click" data-umami-event-location="about">How to work with me <span class="arr" aria-hidden="true">&rarr;</span></a><a class="ulink" href="/background/">The longer version</a></div>
-      </div>
-    </div></section>
-
+    <footer class="one-foot">
+      <span>South Florida</span>
+      <a href="mailto:david@letschatmarketing.com">Email</a>
+      <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/heydavidr" target="_blank" rel="noopener">X</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
   </main>
-  <Footer />
+
+  <script is:inline>
+    (function(){
+      /* Placeholder label shows on previews only, so the stand-in photo is never mistaken for the pick */
+      if(!/(^|\.)davidrussell\.co$/.test(location.hostname)){ var t=document.querySelector(".ph-tag"); if(t) t.hidden=false; }
+      /* The scene leans a few pixels toward the pointer, eased, one rAF write; nothing on touch or reduced motion */
+      var img=document.getElementById("scene-img");
+      if(!img||!document.documentElement.classList.contains("motion")||!matchMedia("(pointer:fine)").matches) return;
+      var tx=0,ty=0,x=0,y=0,raf=0;
+      function step(){ x+=(tx-x)*.06; y+=(ty-y)*.06; img.style.setProperty("--mx",x.toFixed(2)+"px"); img.style.setProperty("--my",y.toFixed(2)+"px");
+        raf=(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05)?requestAnimationFrame(step):0; }
+      addEventListener("pointermove",function(e){ tx=(e.clientX/innerWidth-.5)*-18; ty=(e.clientY/innerHeight-.5)*-12; if(!raf) raf=requestAnimationFrame(step); },{passive:true});
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  .home .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
-  .home h1,.home h2{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);line-height:1.02}
-  .home h2{font-size:clamp(30px,3.2vw,42px)}
+  /* the whole page is one screen on laptops and desktops */
+  :global(html:has(main.one)){height:100%}
+  :global(body:has(main.one)){min-height:100%;background:var(--bg)}
+  :global(.page:has(main.one)){position:relative;min-height:100svh;display:flex;flex-direction:column}
+  @media (min-width:861px) and (min-height:620px){
+    :global(html:has(main.one)),:global(body:has(main.one)){overflow:hidden}
+    :global(.page:has(main.one)){height:100svh}
+  }
 
-  /* ── HERO: who he is and what he writes about, with the photo in a supporting frame ── */
-  .hero{max-width:var(--max);margin:0 auto;padding:clamp(8px,2vw,24px) var(--pad) clamp(40px,5vw,64px);display:grid;gap:clamp(28px,5vw,72px);align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-  .hero h1{font-size:clamp(44px,4.6vw,64px);line-height:1.02}
-  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(24px,2.3vw,32px);line-height:1.22;color:var(--ink);max-width:22ch}
-  .intro{margin-top:22px;font-size:clamp(17px,1.4vw,18.5px);line-height:1.65;color:var(--ink-soft);max-width:44ch}
-  .hero-links{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:32px}
-  .hero-img{margin:0;position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/5;background:var(--bg2);box-shadow:0 30px 70px -40px rgba(0,0,0,.75)}
-  .hero-img::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);z-index:1}
-  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
-  html.motion .hero-img img{animation:fadein 1.2s var(--ease) both}
+  /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+  .scene-img{position:absolute;inset:-24px;transform:translate3d(var(--mx,0),var(--my,0),0)}
+  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+  html.motion .scene-img img{animation:drift 48s ease-in-out infinite alternate,fadein 1.6s var(--ease) both}
+  @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @media (max-width:860px){
-    .hero{grid-template-columns:minmax(0,1fr)}
-    .hero-img{aspect-ratio:3/2}
-    .hero-img img{object-position:60% 50%}
+  .scene-shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(10,20,36,.94) 0%,rgba(10,20,36,.82) 34%,rgba(10,20,36,.38) 62%,rgba(10,20,36,.1) 100%),
+    linear-gradient(0deg,rgba(6,13,25,.85) 0%,rgba(6,13,25,0) 30%),
+    linear-gradient(180deg,rgba(6,13,25,.6) 0%,rgba(6,13,25,0) 22%)}
+  .ph-tag{position:fixed;right:16px;bottom:14px;z-index:3;font-size:12.5px;color:var(--ink-soft);background:rgba(6,13,25,.7);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+
+  :global(.page:has(main.one) .mast){position:relative;z-index:4}
+  .one{position:relative;z-index:2;flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(18px,2.4vh,28px);display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(20px,3.6vh,40px)}
+  .one-copy{align-self:center;max-width:560px}
+  .one h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(44px,4.8vw,70px);line-height:1}
+  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2vw,29px);line-height:1.22;color:var(--ink);max-width:22ch}
+  .one-sub{margin-top:clamp(24px,4vh,40px)}
+  html.motion .one-copy>*{animation:rise .9s var(--ease) both}
+  html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
+  html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* three doors: the places worth going from here */
+  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(231,237,247,.22)}
+  .doors a{display:grid;gap:4px;padding:16px clamp(14px,2vw,28px) 4px 0}
+  .doors a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(231,237,247,.14)}
+  .d-k{font-size:14px;color:var(--dim)}
+  .d-t{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(19px,1.6vw,23px);line-height:1.2;color:var(--ink);transition:color .35s var(--ease)}
+  .d-a{display:inline-block;transition:transform .35s var(--ease)}
+  .doors a:hover .d-t{color:var(--accent)}
+  .doors a:hover .d-a{transform:translateX(3px)}
+
+  .one-foot{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+  .one-foot a{color:var(--dim);transition:color .3s var(--ease)}
+  .one-foot a:hover{color:var(--ink)}
+
+  /* phones and short screens: same pieces, stacked, and the page may scroll if it has to */
+  @media (max-width:860px),(max-height:619px){
+    .scene{position:absolute;height:100%}
+    .scene-shade{background:
+      linear-gradient(180deg,rgba(10,20,36,.55) 0%,rgba(10,20,36,.35) 30%,rgba(10,20,36,.9) 58%,rgba(10,20,36,.98) 100%)}
+    .scene-img img{object-position:62% 50%}
+    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:24vh}
+    .doors{grid-template-columns:minmax(0,1fr)}
+    .doors a,.doors a+a{padding:14px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
+    .doors a{grid-template-columns:minmax(0,1fr);}
+    .ph-tag{position:absolute;top:auto}
   }
-
-  /* ── sections ── */
-  .sec .wrap{padding-block:clamp(40px,5vw,72px)}
-  .writing .wrap{padding-top:0}
-  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
-  .sechead p{color:var(--dim);max-width:44ch;font-size:16.5px}
-  .sechead .ulink{font-size:16px}
-
-  /* writing */
-  .posts{list-style:none}
-  .posts li{border-bottom:1px solid var(--line-soft)}
-  .posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:8px;padding:clamp(24px,3vw,32px) 0;align-items:baseline}
-  .p-meta{grid-column:1;font-size:14.5px;color:var(--faint)}
-  .p-meta::first-letter{text-transform:uppercase}
-  .p-title{grid-column:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(26px,2.6vw,34px);line-height:1.12;color:var(--ink);transition:color .35s var(--ease)}
-  .p-desc{grid-column:1;color:var(--dim);max-width:58ch;font-size:17px}
-  .p-go{grid-column:2;grid-row:2;font-size:22px;color:var(--dim);transform:translateX(-6px);opacity:0;transition:transform .45s var(--ease),opacity .45s var(--ease)}
-  .posts a:hover .p-title{color:var(--accent)}
-  .posts a:hover .p-go{transform:none;opacity:1;color:var(--accent)}
-  @media (max-width:720px){.posts a{grid-template-columns:minmax(0,1fr)}.p-go{display:none}}
-
-  /* ventures: editorial rows on a raised field that runs edge to edge */
-  .vlist{list-style:none;margin-top:8px}
-  .vlist li{position:relative;border-bottom:1px solid var(--line)}
-  .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) minmax(0,210px);column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
-  .v-mark{grid-column:1;grid-row:1 / span 2;align-self:center;width:40px;height:40px;background:var(--dim);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .45s var(--ease)}
-  .v-main:hover .v-mark{background:var(--accent)}
-  .v-name{grid-column:2;grid-row:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,32px);line-height:1.1;transition:color .35s var(--ease)}
-  .v-main:hover .v-name{color:var(--accent)}
-  .v-st{grid-column:2;grid-row:2;font-size:14.5px;color:var(--faint)}
-  .v-desc{grid-column:3;grid-row:1 / span 2;color:var(--dim);font-size:17px;max-width:48ch;align-self:center}
-  .v-go{grid-column:4;grid-row:1 / span 2;align-self:center;justify-self:end;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
-  .v-go span{display:inline-block;transition:transform .35s var(--ease)}
-  .v-main:hover .v-go span{transform:translateX(3px)}
-  .v-extra{display:inline-block;margin:-10px 0 clamp(22px,3vw,30px) calc(40px + clamp(16px,2.6vw,40px));font-size:15px}
-  .vlist li.family{border-bottom:0}
-  .vlist li.family::before{content:"";display:block;height:clamp(18px,2.4vw,28px);border-bottom:1px solid var(--line);margin-bottom:-1px}
-  @media (max-width:900px){
-    .v-main{grid-template-columns:40px minmax(0,1fr);row-gap:6px}
-    .v-desc,.v-go{grid-column:2;grid-row:auto;justify-self:start}
-    .v-desc{margin-top:8px}
-  }
-
-  .sechead>div{display:grid;gap:8px}
-  .sechead>div p{max-width:60ch}
-  .sub-wrap{margin-top:0}
-  .posts li:last-child{border-bottom:0}
-
-  /* work with me */
-  .offers{display:grid}
-  .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,200px);column-gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,30px) 0;border-bottom:1px solid var(--line)}
-  .o-name{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(22px,2vw,28px);line-height:1.15;transition:color .35s var(--ease)}
-  .offer:hover .o-name{color:var(--accent)}
-  .o-desc{color:var(--dim);font-size:17px;max-width:48ch}
-  .o-go{justify-self:end;font-weight:600;font-size:15.5px;color:var(--accent);white-space:nowrap}
-  .o-go span{display:inline-block;transition:transform .35s var(--ease)}
-  .offer:hover .o-go span{transform:translateX(3px)}
-  @media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr);row-gap:8px}.o-go{justify-self:start;margin-top:4px}}
-
-  /* about */
-  .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
-  .about-img{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
-  .about-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .about p{margin-top:18px;color:var(--dim);max-width:52ch;font-size:18px}
-  .about p.first{margin-top:24px;color:var(--ink);font-size:clamp(20px,2vw,24px);line-height:1.5}
-  .about .links{display:flex;gap:26px;align-items:center;margin-top:32px;flex-wrap:wrap}
-  @media (max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about-img{max-width:320px;aspect-ratio:1}}
 </style>

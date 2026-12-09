@@ -4,12 +4,12 @@
    ScamCapital publication, so it is not reused). With no endpoint the form is hidden on the live
    site and shows a "not connected yet" note on preview builds; it never collects an address it
    cannot deliver. */
-interface Props { location?: string }
-const { location = "home" } = Astro.props;
+interface Props { location?: string; variant?: "band" | "hero" }
+const { location = "home", variant = "band" } = Astro.props;
 const ENDPOINT = "";
 ---
 
-<section class="subbox" data-endpoint={ENDPOINT} data-loc={location} aria-labelledby={`sub-h-${location}`}>
+<section class={`subbox ${variant}`} data-endpoint={ENDPOINT} data-loc={location} aria-labelledby={`sub-h-${location}`}>
   <div class="subbox-copy">
     <h2 class="sub-h" id={`sub-h-${location}`}>Things I’m trying</h2>
     <p>An occasional email about what I’m building, trying and figuring out, plus new essays. No schedule, and you can leave anytime.</p>
@@ -57,4 +57,11 @@ const ENDPOINT = "";
   .subnote{flex-basis:100%;font-size:14.5px;color:var(--dim);min-height:1.4em}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:760px){.subbox{grid-template-columns:minmax(0,1fr)}}
+  /* hero: the main call to action on the one-screen home page */
+  .subbox.hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:0;border-top:0}
+  .subbox.hero h2.sub-h{font-size:clamp(21px,1.7vw,24px)}
+  .subbox.hero .subbox-copy p{margin-top:6px;font-size:16px;color:var(--ink-soft);max-width:46ch}
+  .subbox.hero .subform{max-width:500px}
+  .subbox.hero .subform input{background:rgba(10,20,36,.72);border-color:rgba(231,237,247,.32)}
+  .subbox.hero .subnote{font-size:14px}
 </style>
