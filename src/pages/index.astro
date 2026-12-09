@@ -15,17 +15,16 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/water-edge-1536.jpg" imagesrcset="/assets/water-edge-1000.jpg 1000w, /assets/water-edge-1536.jpg 1536w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/sofla-boardwalk-1672.jpg" imagesrcset="/assets/sofla-boardwalk-1000.jpg 1000w, /assets/sofla-boardwalk-1672.jpg 1672w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://x.com/heydavidr","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
   <div class="scene" aria-hidden="true">
     <div class="scene-img" id="scene-img">
-      <img src="/assets/water-edge-1536.jpg" srcset="/assets/water-edge-1000.jpg 1000w, /assets/water-edge-1536.jpg 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+      <img src="/assets/sofla-boardwalk-1672.jpg" srcset="/assets/sofla-boardwalk-1000.jpg 1000w, /assets/sofla-boardwalk-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
     </div>
     <div class="scene-shade"></div>
   </div>
-  <p class="ph-tag" hidden>Placeholder photo</p>
 
   <Header />
   <main class="one">
@@ -61,8 +60,6 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
   <script is:inline>
     (function(){
-      /* Placeholder label shows on previews only, so the stand-in photo is never mistaken for the pick */
-      if(!/(^|\.)davidrussell\.co$/.test(location.hostname)){ var t=document.querySelector(".ph-tag"); if(t) t.hidden=false; }
       /* The scene leans a few pixels toward the pointer, eased, one rAF write; nothing on touch or reduced motion */
       var img=document.getElementById("scene-img");
       if(!img||!document.documentElement.classList.contains("motion")||!matchMedia("(pointer:fine)").matches) return;
@@ -87,15 +84,14 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
   .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
   .scene-img{position:absolute;inset:-24px;transform:translate3d(var(--mx,0),var(--my,0),0)}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
   html.motion .scene-img img{animation:drift 48s ease-in-out infinite alternate,fadein 1.6s var(--ease) both}
   @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .scene-shade{position:absolute;inset:0;background:
-    linear-gradient(90deg,rgba(10,20,36,.94) 0%,rgba(10,20,36,.82) 34%,rgba(10,20,36,.38) 62%,rgba(10,20,36,.1) 100%),
-    linear-gradient(0deg,rgba(6,13,25,.85) 0%,rgba(6,13,25,0) 30%),
+    linear-gradient(90deg,rgba(8,14,40,.55) 0%,rgba(8,14,40,.35) 36%,rgba(8,14,40,0) 52%),
+    linear-gradient(0deg,rgba(6,13,25,.88) 0%,rgba(6,13,25,.4) 16%,rgba(6,13,25,0) 30%),
     linear-gradient(180deg,rgba(6,13,25,.6) 0%,rgba(6,13,25,0) 22%)}
-  .ph-tag{position:fixed;right:16px;bottom:14px;z-index:3;font-size:12.5px;color:var(--ink-soft);background:rgba(6,13,25,.7);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
 
   :global(.page:has(main.one) .mast){position:relative;z-index:4}
   .one{position:relative;z-index:2;flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(18px,2.4vh,28px);display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(20px,3.6vh,40px)}
@@ -126,13 +122,13 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   @media (max-width:860px),(max-height:619px){
     .scene{position:absolute;height:100%}
     .scene-shade{background:
-      linear-gradient(180deg,rgba(10,20,36,.55) 0%,rgba(10,20,36,.35) 30%,rgba(10,20,36,.9) 58%,rgba(10,20,36,.98) 100%)}
-    .scene-img img{object-position:62% 50%}
-    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:10vh;row-gap:22px}
+      linear-gradient(180deg,rgba(10,20,36,.5) 0%,rgba(10,20,36,0) 16%,rgba(10,20,36,0) 30%,rgba(10,20,36,.92) 46%,rgba(10,20,36,.98) 100%)}
+    .scene-img{inset:0 0 auto 0;height:52svh}
+    .scene-img img{object-position:78% 50%}
+    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:26svh;row-gap:22px}
     .one-sub{margin-top:22px}
     .doors{grid-template-columns:minmax(0,1fr)}
     .doors a,.doors a+a{padding:11px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
     .doors a{grid-template-columns:minmax(0,1fr);}
-    .ph-tag{position:absolute;top:auto}
   }
 </style>
