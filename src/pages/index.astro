@@ -44,7 +44,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
       </figure>
       <div class="hero-copy">
         <p class="intro">David Russell, solo operator in South Florida. I run Let’s Chat Marketing.</p>
-        <p class="meta"><span class="dot" aria-hidden="true"></span>Latest {latest.data.format} · {fmt(latest.data.publishDate)}{latest.data.readTime ? ` · ${latest.data.readTime}` : ""}</p>
+        <p class="meta">Latest {latest.data.format} · {fmt(latest.data.publishDate)}{latest.data.readTime ? ` · ${latest.data.readTime}` : ""}</p>
         <h1><a href={`/writing/${latest.id}/`} style={`view-transition-name: vt-${latest.id}`}>{latest.data.title}</a></h1>
         <p class="excerpt">{latest.data.description}</p>
         <a class="btn" href={`/writing/${latest.id}/`} data-umami-event="hero_read_click">Read the essay <span class="arr" aria-hidden="true">&rarr;</span></a>
@@ -69,7 +69,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
       <div class="sechead reveal"><h2>Ventures</h2><p>What I build and run right now, including the family business.</p></div>
       <ul class="vlist">
         {ventures.map((v) => (
-          <li class="reveal">
+          <li class={`reveal${v.mark === "computerinput" ? " family" : ""}`}>
             <a class="v-main" href={v.url} target="_blank" rel="noopener">
               <span class="v-mark" aria-hidden="true" style={`--m:url(/assets/marks/${v.mark}-base.png)`}></span>
               <span class="v-name">{v.name}</span>
@@ -107,21 +107,20 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:1}
   .hero-img{grid-column:2;grid-row:1;margin:0;position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/5;background:var(--bg2)}
   .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-  .intro{font-size:17px;color:var(--dim);max-width:46ch}
+  .intro{font-size:18px;line-height:1.5;color:var(--ink-soft);max-width:30ch}
   .meta{display:flex;align-items:center;gap:10px;margin-top:clamp(28px,4vw,44px);font-size:15px;color:var(--dim)}
   .meta::first-letter{text-transform:uppercase}
-  .meta .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-  .hero h1{font-size:clamp(52px,8.4vw,118px);margin-top:14px;max-width:11ch}
+  .hero h1{font-size:clamp(46px,6.2vw,96px);margin-top:12px;max-width:12ch}
   .hero h1 a{background:linear-gradient(currentColor,currentColor) 0 96%/0 2px no-repeat;transition:background-size .6s var(--ease)}
   .hero h1 a:hover{background-size:100% 2px}
   .excerpt{margin-top:22px;font-size:clamp(19px,2vw,23px);line-height:1.5;color:var(--ink-soft);max-width:34ch}
   .hero .btn{margin-top:30px}
 
   /* evergreen: the photograph fills the first screen; type sits on its shaded left side */
-  html[data-look=evergreen] .hero{max-width:none;min-height:min(92svh,980px);padding:0;margin-top:calc(var(--sig-h) * (1 - var(--sig-k)) - var(--sig-h) - 28px);grid-template-columns:minmax(0,1fr);align-items:end}
+  html[data-look=evergreen] .hero{max-width:none;min-height:min(78svh,820px);padding:0;margin-top:calc(var(--sig-h) * (1 - var(--sig-k)) - var(--sig-h) - 28px);grid-template-columns:minmax(0,1fr);align-items:end}
   html[data-look=evergreen] .hero-img{grid-column:1;grid-row:1;border-radius:0;aspect-ratio:auto;height:100%;position:absolute;inset:0}
   html[data-look=evergreen] .hero-img::after{content:"";position:absolute;inset:0;background:var(--shade),linear-gradient(0deg,var(--bg) 0%,rgba(12,25,21,0) 34%)}
-  html[data-look=evergreen] .hero-copy{max-width:var(--max);width:100%;margin:0 auto;padding:clamp(160px,22vh,260px) var(--pad) clamp(56px,9vh,110px)}
+  html[data-look=evergreen] .hero-copy{max-width:var(--max);width:100%;margin:0 auto;padding:clamp(170px,20vh,230px) var(--pad) clamp(48px,7vh,88px)}
   html[data-look=evergreen] .hero-img img{object-position:center 40%}
 
   /* deep water: type left, a tall framed photograph right, a quiet frame line offset behind it */
@@ -132,7 +131,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   html[data-look=field] .hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);max-width:none;padding-left:0;padding-right:var(--pad)}
   html[data-look=field] .hero h1{font-size:clamp(48px,6.4vw,100px)}
   html[data-look=deepwater] .hero h1{font-size:clamp(48px,6.6vw,100px);max-width:13ch}
-  html[data-look=field] .hero-img{grid-column:1;border-radius:0 24px 24px 0;aspect-ratio:auto;min-height:min(78svh,820px);align-self:stretch}
+  html[data-look=field] .hero-img{grid-column:1;border-radius:0;aspect-ratio:auto;min-height:min(72svh,760px);align-self:stretch}
   html[data-look=field] .hero-copy{grid-column:2;max-width:calc(var(--max) * .55)}
 
   html.motion .hero-img img{animation:settle 1.8s var(--ease) both, drift 30s ease-in-out 1.8s infinite alternate}
@@ -150,7 +149,7 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
     .hero-img,html[data-look=field] .hero-img{grid-column:1;grid-row:2;aspect-ratio:4/3;min-height:0;border-radius:18px}
     .hero-copy,html[data-look=field] .hero-copy{grid-column:1;grid-row:1;max-width:none}
     html[data-look=evergreen] .hero-img{grid-row:1;aspect-ratio:auto}
-    html[data-look=evergreen] .hero{min-height:min(88svh,760px)}
+    html[data-look=evergreen] .hero{min-height:min(72svh,640px)}
     html[data-look=evergreen] .hero-img::after{background:linear-gradient(0deg,var(--bg) 4%,rgba(7,17,13,.78) 46%,rgba(7,17,13,.35) 100%)}
   }
 
@@ -173,24 +172,29 @@ const description = "Solo operator in South Florida. I run Let’s Chat Marketin
   .posts a:hover .p-go{transform:none;opacity:1;color:var(--accent)}
   @media (max-width:720px){.posts a{grid-template-columns:minmax(0,1fr)}.p-meta,.p-title,.p-desc{grid-column:1;grid-row:auto}.p-go{display:none}}
 
-  /* ventures: a raised field that runs edge to edge */
+  /* ventures: editorial rows on a raised field that runs edge to edge */
   .ventures{background:var(--bg2)}
-  html[data-look=field] .ventures{background:var(--band);color:var(--band-ink);--ink:var(--band-ink);--dim:var(--band-dim);--faint:var(--band-dim);--line:var(--band-line);--line-soft:var(--band-line);--accent:#CADC8C;--sig:var(--band-ink)}
-  .vlist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;margin-top:clamp(28px,4vw,44px)}
-  .vlist li{background:var(--bg2);position:relative;display:flex;flex-direction:column}
-  html[data-look=field] .vlist li{background:var(--band)}
-  .v-main{flex:1;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;row-gap:4px;padding:clamp(24px,3vw,36px);transition:background .45s var(--ease)}
-  .v-main:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
-  .v-mark{grid-row:1 / span 2;width:56px;height:56px;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .45s var(--ease),transform .45s var(--ease)}
-  .v-main:hover .v-mark{background:var(--accent);transform:translateY(-2px)}
-  .v-name{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,30px);line-height:1.1;align-self:end}
-  .v-st{font-size:14.5px;color:var(--faint);align-self:start}
-  .v-desc{grid-column:1 / -1;margin-top:18px;color:var(--dim);font-size:16.5px;max-width:46ch}
-  .v-go{grid-column:1 / -1;margin-top:18px;font-size:15px;font-weight:600;color:var(--ink)}
+  html[data-look=field] .ventures{background:var(--band);color:var(--band-ink);--ink:var(--band-ink);--dim:var(--band-dim);--faint:var(--band-dim);--line:var(--band-line);--line-soft:var(--band-line);--accent:#B6C49B;--sig:var(--band-ink)}
+  .vlist{list-style:none;margin-top:8px}
+  .vlist li{position:relative;border-bottom:1px solid var(--line)}
+  .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) auto;column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
+  .v-mark{grid-column:1;grid-row:1 / span 2;align-self:center;width:40px;height:40px;background:var(--dim);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .45s var(--ease)}
+  .v-main:hover .v-mark{background:var(--accent)}
+  .v-name{grid-column:2;grid-row:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,32px);line-height:1.1;transition:color .35s var(--ease)}
+  .v-main:hover .v-name{color:var(--accent)}
+  .v-st{grid-column:2;grid-row:2;font-size:14.5px;color:var(--faint)}
+  .v-desc{grid-column:3;grid-row:1 / span 2;color:var(--dim);font-size:17px;max-width:48ch;align-self:center}
+  .v-go{grid-column:4;grid-row:1 / span 2;align-self:center;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
   .v-go span{display:inline-block;transition:transform .35s var(--ease)}
   .v-main:hover .v-go span{transform:translateX(3px)}
-  .v-extra{position:absolute;right:clamp(24px,3vw,36px);bottom:clamp(24px,3vw,36px);font-size:15px}
-  @media (max-width:760px){.vlist{grid-template-columns:minmax(0,1fr)}.v-extra{position:static;margin:-8px clamp(24px,3vw,36px) clamp(24px,3vw,36px);align-self:flex-start}}
+  .v-extra{display:inline-block;margin:-10px 0 clamp(22px,3vw,30px) calc(40px + clamp(16px,2.6vw,40px));font-size:15px}
+  .vlist li.family{border-bottom:0}
+  .vlist li.family::before{content:"";display:block;height:clamp(18px,2.4vw,28px);border-bottom:1px solid var(--line);margin-bottom:-1px}
+  @media (max-width:900px){
+    .v-main{grid-template-columns:40px minmax(0,1fr);row-gap:6px}
+    .v-desc,.v-go{grid-column:2;grid-row:auto}
+    .v-desc{margin-top:8px}
+  }
 
   /* about */
   .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
