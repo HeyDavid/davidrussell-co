@@ -1,0 +1,60 @@
+---
+/* Email signup for new essays.
+   ENDPOINT is empty until a list for davidrussell.co exists (the old beehiiv form posted to the
+   ScamCapital publication, so it is not reused). With no endpoint the form is hidden on the live
+   site and shows a "not connected yet" note on preview builds; it never collects an address it
+   cannot deliver. */
+interface Props { location?: string }
+const { location = "home" } = Astro.props;
+const ENDPOINT = "";
+---
+
+<section class="subbox" data-endpoint={ENDPOINT} data-loc={location} aria-labelledby={`sub-h-${location}`}>
+  <div class="subbox-copy">
+    <h2 class="sub-h" id={`sub-h-${location}`}>Things I’m trying</h2>
+    <p>Short notes on the AI tools, ideas and experiments I’m trying, plus new essays. Sent when there’s something worth sending, and you can leave anytime.</p>
+  </div>
+  <form class="subform" novalidate>
+    <label class="sr" for={`sub-email-${location}`}>Email address</label>
+    <input id={`sub-email-${location}`} name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button type="submit" data-umami-event="subscribe_submit" data-umami-event-location={location}>Sign me up</button>
+    <p class="subnote" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script is:inline>
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll(".subbox:not([data-ready])"));
+    var live=/(^|\.)davidrussell\.co$/.test(location.hostname);
+    boxes.forEach(function(box){
+      box.setAttribute("data-ready","1");
+      var ep=box.getAttribute("data-endpoint"), f=box.querySelector("form"), note=box.querySelector(".subnote"), btn=f.querySelector("button"), input=f.querySelector("input");
+      if(!ep&&live){ box.hidden=true; return; }
+      f.addEventListener("submit",function(e){
+        e.preventDefault();
+        var v=(input.value||"").trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ note.textContent="That email doesn't look right."; input.focus(); return; }
+        if(!ep){ note.textContent="Preview only: signups aren't connected to a list yet, so nothing was sent."; return; }
+        btn.disabled=true; note.textContent="Adding you…";
+        var d=new FormData(); d.set("email",v); d.set("utm_source","davidrussell.co"); d.set("utm_medium",box.getAttribute("data-loc")||"");
+        fetch(ep,{method:"POST",mode:"no-cors",body:d}).then(function(){ note.textContent="You're on the list. Thanks."; f.reset(); }).catch(function(){ note.textContent="That didn't go through. Please try again."; }).finally(function(){ btn.disabled=false; });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .subbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+  .subbox h2.sub-h{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(26px,2.8vw,36px);line-height:1.1}
+  .subbox-copy p{margin-top:10px;color:var(--dim);font-size:17px;max-width:42ch}
+  .subform{display:flex;flex-wrap:wrap;gap:10px}
+  .subform input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);transition:border-color .3s var(--ease)}
+  .subform input::placeholder{color:var(--faint)}
+  .subform input:focus{outline:none;border-color:var(--accent)}
+  .subform button{font:inherit;font-weight:600;font-size:16px;padding:14px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:background .3s var(--ease)}
+  .subform button:hover{background:var(--accent-deep)}
+  .subform button:disabled{opacity:.6;cursor:default}
+  .subnote{flex-basis:100%;font-size:14.5px;color:var(--dim);min-height:1.4em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:760px){.subbox{grid-template-columns:minmax(0,1fr)}}
+</style>

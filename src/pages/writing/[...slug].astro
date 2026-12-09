@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Subscribe from "@/components/Subscribe.astro";
 import { getCollection, render } from "astro:content";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -92,6 +93,7 @@ const socialImage = existsSync(fileURLToPath(new URL(`../../../public${card}`, i
         <Content />
       </div>
       <div class="essay-sign" aria-hidden="true"><span class="sig" data-sig="view"><span class="sig-still"></span></span></div>
+      <div class="essay-sub"><Subscribe location="essay" /></div>
 
       {related.length > 0 && (
         <section class="essay-related">
@@ -162,7 +164,7 @@ const socialImage = existsSync(fileURLToPath(new URL(`../../../public${card}`, i
     .rail-tag{font-size:12.5px;font-weight:600;color:var(--dim);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
     .rail-reply{display:inline-block;font-size:14.5px;font-weight:600;color:var(--ink);width:fit-content;border-bottom:1px solid var(--accent)}
     .essay-read .post-body{grid-column:2;grid-row:3}
-    .essay-subscribe,.essay-related,.essay-nav,.essay-sign{grid-column:2}
+    .essay-subscribe,.essay-related,.essay-nav,.essay-sign,.essay-sub{grid-column:2}
   }
   .essay-read .post-body{font-size:19px;line-height:1.78}
   .essay-read .post-body>p:first-of-type::first-letter{initial-letter:3;-webkit-initial-letter:3;font-weight:var(--disp-w);color:var(--accent);margin-right:.08em;font-family:var(--disp)}
@@ -172,6 +174,8 @@ const socialImage = existsSync(fileURLToPath(new URL(`../../../public${card}`, i
   .essay-subscribe h3{font-family:var(--disp);font-weight:var(--disp-w);font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
   .essay-subscribe-note{font-size:14.5px;color:var(--dim);margin-bottom:16px}
 
+  .essay-sub{margin-bottom:clamp(48px,7vw,72px)}
+  .essay-read .essay-sub{max-width:680px}
   .essay-sign{margin:clamp(28px,4vw,40px) 0 clamp(48px,7vw,72px)}
   .essay-sign .sig{--sig-h:clamp(64px,8vw,92px)}
   .essay-related{margin-bottom:clamp(44px,6vw,56px)}

@@ -1,26 +1,11 @@
 /* ============================================================================
-   davidrussell.co, redesign preview (Dec 2026). Three looks share one layout
-   system and differ in palette, type and hero composition:
-     evergreen  dark forest ground, Gloock + Hanken Grotesk
-     deepwater  deep blue ground, Funnel Display + Funnel Sans
-     field      white ground, deep blue ink, deep green bands, Young Serif + Onest
+   davidrussell.co, Deep water (Dec 2026): deep navy ground, cool white ink,
+   soft periwinkle accent, Funnel Display headlines + Funnel Sans text.
    Old variable names (--grot, --disp, --line, --ink-soft…) are kept so inner
-   pages pick up the new palette without edits.
+   pages pick up the palette without edits.
    ========================================================================== */
 
-:root,html[data-look=evergreen]{
-  color-scheme:dark;
-  --bg:#101E19; --bg2:#192B23; --bg3:#22382E; --glass:rgba(16,30,25,.94);
-  --ink:#F0EEE5; --ink-soft:#D3D8CF; --dim:#B8C4BC; --faint:#8E9C93;
-  --line:#34483D; --line-soft:rgba(240,238,229,.1); --line-strong:#4A6153;
-  --accent:#B6C49B; --accent-deep:#A3B386; --on-accent:#101E19;
-  --band:#0A1511; --band-ink:#F0EEE5; --band-dim:#B8C4BC; --band-line:rgba(240,238,229,.13);
-  --sig:#F0EEE5; --band-sig:#F0EEE5;
-  --disp:"Gloock",Georgia,"Times New Roman",serif; --disp-w:400; --disp-track:-.02em;
-  --grot:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
-  --shade:linear-gradient(90deg,rgba(10,21,17,.92) 0%,rgba(10,21,17,.7) 42%,rgba(10,21,17,.12) 80%);
-}
-html[data-look=deepwater]{
+:root{
   color-scheme:dark;
   --bg:#0A1424; --bg2:#0F1D33; --bg3:#162843; --glass:rgba(10,20,36,.94);
   --ink:#E7EDF7; --ink-soft:#C5D0E2; --dim:#9CACC6; --faint:#7888A3;
@@ -30,17 +15,6 @@ html[data-look=deepwater]{
   --sig:#EFF3FA; --band-sig:#EFF3FA;
   --disp:"Funnel Display","Segoe UI",Arial,sans-serif; --disp-w:600; --disp-track:-.025em;
   --grot:"Funnel Sans","Segoe UI",Arial,sans-serif;
-}
-html[data-look=field]{
-  color-scheme:light;
-  --bg:#FFFFFF; --bg2:#EEF3F0; --bg3:#DFE8E3; --glass:rgba(255,255,255,.95);
-  --ink:#0F2233; --ink-soft:#2B3D4C; --dim:#4C5D6C; --faint:#6B7A87;
-  --line:rgba(15,34,51,.2); --line-soft:rgba(15,34,51,.1); --line-strong:rgba(15,34,51,.36);
-  --accent:#1D5B45; --accent-deep:#164836; --on-accent:#FFFFFF;
-  --band:#0E2A21; --band-ink:#EAF1EC; --band-dim:#A7BDB2; --band-line:rgba(234,241,236,.16);
-  --sig:#0F2233; --band-sig:#EAF1EC;
-  --disp:"Young Serif",Georgia,"Times New Roman",serif; --disp-w:400; --disp-track:-.012em;
-  --grot:"Onest","Segoe UI",Arial,sans-serif;
 }
 :root{
   --ease:cubic-bezier(.19,1,.22,1); --dur:300ms;
@@ -257,13 +231,5 @@ main.home+.foot{margin-top:0}
 .foot-col{display:grid;gap:10px;align-content:end}
 .foot-col a{font-size:15.5px;font-weight:500;color:var(--band-dim);width:fit-content}
 .foot-col a:hover{color:var(--band-ink)}
-
-/* ─── PREVIEW LOOK PICKER (preview builds only, never on the live domain) ─── */
-.lookpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(10,12,14,.86);--bf:blur(12px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);border:1px solid rgba(255,255,255,.14);font:500 13.5px/1 system-ui,sans-serif;color:#d9dee3;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 20px)}
-.lookpick[hidden]{display:none}
-.lookpick span{padding:0 8px 0 10px;white-space:nowrap}
-.lookpick button{border:0;background:transparent;color:#d9dee3;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font:inherit}
-.lookpick button[aria-pressed=true]{background:#fff;color:#111}
-@media(max-width:560px){.lookpick span{display:none}.lookpick button{padding:9px 10px}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
