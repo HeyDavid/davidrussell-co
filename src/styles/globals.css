@@ -10,7 +10,7 @@
 
 :root,html[data-look=evergreen]{
   color-scheme:dark;
-  --bg:#0C1915; --bg2:#11231D; --bg3:#183129; --glass:rgba(12,25,21,.84);
+  --bg:#0C1915; --bg2:#11231D; --bg3:#183129; --glass:rgba(12,25,21,.94);
   --ink:#E9EFEA; --ink-soft:#C9D5CE; --dim:#A0B2A8; --faint:#7D9087;
   --line:rgba(233,239,234,.2); --line-soft:rgba(233,239,234,.1); --line-strong:rgba(233,239,234,.34);
   --accent:#CADC8C; --accent-deep:#B6CB6E; --on-accent:#0C1915;
@@ -22,7 +22,7 @@
 }
 html[data-look=deepwater]{
   color-scheme:dark;
-  --bg:#0A1424; --bg2:#0F1D33; --bg3:#162843; --glass:rgba(10,20,36,.84);
+  --bg:#0A1424; --bg2:#0F1D33; --bg3:#162843; --glass:rgba(10,20,36,.94);
   --ink:#E7EDF7; --ink-soft:#C5D0E2; --dim:#9CACC6; --faint:#7888A3;
   --line:rgba(231,237,247,.2); --line-soft:rgba(231,237,247,.1); --line-strong:rgba(231,237,247,.34);
   --accent:#AFC3FF; --accent-deep:#93ADFF; --on-accent:#0A1424;
@@ -33,7 +33,7 @@ html[data-look=deepwater]{
 }
 html[data-look=field]{
   color-scheme:light;
-  --bg:#FFFFFF; --bg2:#EEF3F0; --bg3:#DFE8E3; --glass:rgba(255,255,255,.86);
+  --bg:#FFFFFF; --bg2:#EEF3F0; --bg3:#DFE8E3; --glass:rgba(255,255,255,.95);
   --ink:#0F2233; --ink-soft:#2B3D4C; --dim:#4C5D6C; --faint:#6B7A87;
   --line:rgba(15,34,51,.2); --line-soft:rgba(15,34,51,.1); --line-strong:rgba(15,34,51,.36);
   --accent:#1D5B45; --accent-deep:#164836; --on-accent:#FFFFFF;
@@ -45,7 +45,7 @@ html[data-look=field]{
 :root{
   --ease:cubic-bezier(.19,1,.22,1); --dur:300ms;
   --pad:clamp(20px,5vw,64px); --max:1240px; --narrow:760px;
-  --sig-h:clamp(46px,6vw,64px); --sig-k:1.7;
+  --sig-h:clamp(54px,6.4vw,76px); --sig-k:1.6;
   /* aliases used by inner pages */
   --paper:var(--bg); --card:var(--bg2); --cream-on:var(--bg2); --cobalt:var(--ink); --cobalt-deep:var(--ink);
   --serif:var(--disp); --mono:var(--grot); --sans:var(--grot); --hand:var(--grot);
@@ -118,7 +118,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .mast-menu.open span{background:transparent}
 .mast-menu.open span::before{transform:translateY(7px) rotate(45deg)}.mast-menu.open span::after{transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:720px){
-  :root{--sig-h:48px;--sig-k:1.55}
+  :root{--sig-h:52px;--sig-k:1.45}
   .mast-menu{display:flex}
   .mast nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 14px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);min-height:0}
   .mast nav.open{transform:none;opacity:1;pointer-events:auto}
@@ -250,6 +250,7 @@ html.motion .reveal.wait.in{opacity:1;transform:none}
 
 /* ─── FOOTER ─── */
 .foot{background:var(--band);color:var(--band-ink);margin-top:clamp(56px,8vw,110px)}
+main.home+.foot{margin-top:0}
 .foot-in{max-width:var(--max);margin:0 auto;padding:clamp(48px,7vw,88px) var(--pad) clamp(40px,5vw,60px);display:grid;gap:clamp(28px,4vw,48px);align-items:end}
 @media(min-width:820px){.foot-in{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr)}}
 .foot .sig-lg{--sig-h:clamp(96px,13vw,168px);margin-bottom:22px}
