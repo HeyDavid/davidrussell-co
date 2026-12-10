@@ -15,13 +15,13 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/sofla-boardwalk-1672.jpg" imagesrcset="/assets/sofla-boardwalk-1000.jpg 1000w, /assets/sofla-boardwalk-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/glades-1672.jpg" imagesrcset="/assets/glades-1000.jpg 1000w, /assets/glades-1672.jpg 1672w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://x.com/heydavidr","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
   <div class="scene" aria-hidden="true">
     <div class="scene-img" id="scene-img">
-      <img src="/assets/sofla-boardwalk-1672.jpg" srcset="/assets/sofla-boardwalk-1000.jpg 1000w, /assets/sofla-boardwalk-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <img src="/assets/glades-1672.jpg" srcset="/assets/glades-1000.jpg 1000w, /assets/glades-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="940" fetchpriority="high" decoding="async">
     </div>
     <div class="scene-shade"></div>
   </div>
@@ -84,14 +84,14 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
   /* the art is held to the screen's height and pinned right; its sky carries on to the left
      as a matching gradient (sampled from the image), so wide screens never crop the scene */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#02133e 0%,#05194b 16%,#071f5b 32%,#0a276b 48%,#103178 59%,#26407f 65.5%,#0c2a47 67.5%,#0a2140 100%)}
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#0a46ae 0%,#0a46ae 57%,#2f5a2c 59.5%,#24452a 78%,#1b3324 100%)}
   .scene-img{position:absolute;top:-24px;bottom:-24px;right:-24px;height:calc(100% + 48px);aspect-ratio:1672/941;transform:translate3d(var(--mx,0),var(--my,0),0);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
   .scene-img img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
   html.motion .scene-img img{animation:drift 48s ease-in-out infinite alternate,fadein 1.6s var(--ease) both}
   @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .scene-shade{position:absolute;inset:0;background:
-    linear-gradient(90deg,rgba(6,14,42,.72) 0%,rgba(6,14,42,.62) 34%,rgba(6,14,42,.25) 48%,rgba(6,14,42,0) 58%),
+    linear-gradient(90deg,rgba(4,18,64,.42) 0%,rgba(4,18,64,.3) 34%,rgba(4,18,64,0) 52%),
     linear-gradient(0deg,rgba(6,13,25,.94) 0%,rgba(6,13,25,.78) 14%,rgba(6,13,25,.3) 26%,rgba(6,13,25,0) 36%),
     linear-gradient(180deg,rgba(6,13,25,.6) 0%,rgba(6,13,25,0) 22%)}
 
