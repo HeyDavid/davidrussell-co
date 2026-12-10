@@ -6,7 +6,7 @@
    "not connected yet" note on previews, so it never takes an address it cannot deliver. */
 interface Props { location?: string; variant?: "band" | "hero" }
 const { location = "home", variant = "band" } = Astro.props;
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "f795196d-ea75-43b0-89df-a83d3396a5e0";
 ---
 
 <section class={`subbox ${variant}`} data-key={WEB3FORMS_KEY} data-loc={location} aria-labelledby={`sub-h-${location}`}>
