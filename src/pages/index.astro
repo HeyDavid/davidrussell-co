@@ -15,13 +15,13 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/glades-1672.jpg" imagesrcset="/assets/glades-1000.jpg 1000w, /assets/glades-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/glades-aerial-1672.jpg" imagesrcset="/assets/glades-aerial-1000.jpg 1000w, /assets/glades-aerial-1672.jpg 1672w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://x.com/heydavidr","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
   <div class="scene" aria-hidden="true">
-    <div class="scene-img" id="scene-img">
-      <img src="/assets/glades-1672.jpg" srcset="/assets/glades-1000.jpg 1000w, /assets/glades-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="940" fetchpriority="high" decoding="async">
+    <div class="scene-img">
+      <img src="/assets/glades-aerial-1672.jpg" srcset="/assets/glades-aerial-1000.jpg 1000w, /assets/glades-aerial-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
     </div>
     <div class="scene-shade"></div>
   </div>
@@ -58,17 +58,6 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     </footer>
   </main>
 
-  <script is:inline>
-    (function(){
-      /* The scene leans a few pixels toward the pointer, eased, one rAF write; nothing on touch or reduced motion */
-      var img=document.getElementById("scene-img");
-      if(!img||!document.documentElement.classList.contains("motion")||!matchMedia("(pointer:fine)").matches) return;
-      var tx=0,ty=0,x=0,y=0,raf=0;
-      function step(){ x+=(tx-x)*.06; y+=(ty-y)*.06; img.style.setProperty("--mx",x.toFixed(2)+"px"); img.style.setProperty("--my",y.toFixed(2)+"px");
-        raf=(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05)?requestAnimationFrame(step):0; }
-      addEventListener("pointermove",function(e){ tx=(e.clientX/innerWidth-.5)*-18; ty=(e.clientY/innerHeight-.5)*-12; if(!raf) raf=requestAnimationFrame(step); },{passive:true});
-    })();
-  </script>
 </BaseLayout>
 
 <style>
@@ -82,33 +71,29 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   }
 
   /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
-  /* the art is held to the screen's height and pinned right; its sky carries on to the left
-     as a matching gradient (sampled from the image), so wide screens never crop the scene */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#0a46ae 0%,#0a46ae 57%,#2f5a2c 59.5%,#24452a 78%,#1b3324 100%)}
-  .scene-img{position:absolute;inset:-24px;transform:translate3d(var(--mx,0),var(--my,0),0)}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-  html.motion .scene-img img{animation:drift 48s ease-in-out infinite alternate,fadein 1.6s var(--ease) both}
-  @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+  /* scene: the illustration fills the screen and stays still; only the small creatures move */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#45b8f6}
+  .scene-img{position:absolute;inset:0}
+  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+  html.motion .scene-img img{animation:fadein 1.2s var(--ease) both}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
-  .scene-shade{position:absolute;inset:0;background:
-    linear-gradient(90deg,rgba(4,18,64,.22) 0%,rgba(4,18,64,.16) 36%,rgba(4,18,64,0) 52%),
-    linear-gradient(0deg,rgba(6,13,25,.86) 0%,rgba(6,13,25,.62) 12%,rgba(6,13,25,0) 26%),
-    linear-gradient(180deg,rgba(6,13,25,.35) 0%,rgba(6,13,25,0) 18%)}
+  .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,48,.42) 0%,rgba(6,18,48,0) 15%)}
 
   :global(.page:has(main.one) .mast){position:relative;z-index:4}
+  :global(.page:has(main.one) .mast .sig){filter:drop-shadow(0 2px 10px rgba(3,10,30,.55))}
+  :global(.page:has(main.one) .mast nav a){color:var(--ink);text-shadow:0 1px 10px rgba(3,10,30,.8)}
   .one{position:relative;z-index:2;flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(18px,2.4vh,28px);display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(20px,3.6vh,40px)}
-  .one-copy{align-self:center;max-width:560px}
+  .one-copy{align-self:center;max-width:560px;padding:clamp(26px,3vw,40px);border-radius:18px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);box-shadow:0 24px 60px -30px rgba(3,10,30,.6)}
   .one h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(44px,4.8vw,70px);line-height:1}
   .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2vw,29px);line-height:1.22;color:var(--ink);max-width:22ch}
   .one-sub{margin-top:clamp(24px,4vh,40px)}
-  .one h1,.lede{text-shadow:0 2px 22px rgba(4,10,24,.75)}
   html.motion .one-copy>*{animation:rise .9s var(--ease) both}
   html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
   html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
   /* three doors: the places worth going from here */
-  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(231,237,247,.22)}
+  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px clamp(18px,2vw,28px) 14px;border-radius:14px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf)}
   .doors a{display:grid;gap:4px;padding:16px clamp(14px,2vw,28px) 4px 0}
   .doors a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(231,237,247,.14)}
   .d-k{font-size:14px;color:var(--dim)}
@@ -117,21 +102,22 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   .doors a:hover .d-t{color:var(--accent)}
   .doors a:hover .d-a{transform:translateX(3px)}
 
-  .one-foot{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
-  .one-foot a{color:var(--dim);transition:color .3s var(--ease)}
+  .one-foot{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink);padding:0 4px;text-shadow:0 1px 8px rgba(3,10,30,.9)}
+  .one-foot a{color:var(--ink);transition:color .3s var(--ease)}
   .one-foot a:hover{color:var(--ink)}
 
   /* phones and short screens: same pieces, stacked, and the page may scroll if it has to */
   @media (max-width:860px),(max-height:619px){
     .scene{position:absolute;height:100%}
-    .scene-shade{background:
-      linear-gradient(180deg,rgba(10,20,36,.5) 0%,rgba(10,20,36,0) 16%,rgba(10,20,36,0) 30%,rgba(10,20,36,.92) 46%,rgba(10,20,36,.98) 100%)}
-    .scene-img{inset:0 0 auto 0;width:100%;height:52svh;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
-    .scene-img img{object-position:78% 50%}
-    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:26svh;row-gap:22px}
-    .one-sub{margin-top:22px}
-    .doors{grid-template-columns:minmax(0,1fr)}
-    .doors a,.doors a+a{padding:11px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
-    .doors a{grid-template-columns:minmax(0,1fr);}
+    .scene-img{inset:0 0 auto 0;height:46svh}
+    .scene-img img{object-position:72% 40%}
+    .scene-shade{background:linear-gradient(180deg,rgba(6,18,48,.4) 0%,rgba(6,18,48,0) 16%)}
+    .scene{background:var(--bg)}
+    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:30svh;row-gap:16px}
+    .one-copy{padding:22px}
+    .doors{grid-template-columns:minmax(0,1fr);padding:4px 18px}
+    .doors a,.doors a+a{padding:12px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
+    .doors a:last-child{border-bottom:0}
+    .one-foot{text-shadow:none;color:var(--dim)}
   }
 </style>
