@@ -22,6 +22,9 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   <div class="scene" aria-hidden="true">
     <div class="scene-img">
       <img src="/assets/glades-aerial-1672.jpg" srcset="/assets/glades-aerial-1000.jpg 1000w, /assets/glades-aerial-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <span class="critter gator"><img src="/assets/sprite-gator.png" alt="" width="420" height="149" decoding="async"></span>
+      <span class="critter egret"><img src="/assets/sprite-egret.png" alt="" width="300" height="347" decoding="async"></span>
+      <span class="critter drone"><img src="/assets/sprite-drone.png" alt="" width="200" height="168" decoding="async"></span>
     </div>
     <div class="scene-shade"></div>
   </div>
@@ -79,6 +82,39 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,48,.42) 0%,rgba(6,18,48,0) 15%)}
 
+  /* three small creatures drawn in the same style: an alligator swimming the lake, an egret
+     crossing the sky, a drone idling over the boardwalk. Transform-only CSS, off for reduced motion */
+  .critter{position:absolute;display:none;pointer-events:none;will-change:transform}
+  .critter img{display:block;width:100%;height:auto}
+  html.motion .critter{display:block}
+  .gator{left:0;top:62%;width:clamp(80px,7.5vw,130px);animation:swim 70s linear infinite}
+  .gator img{animation:sway 3.2s ease-in-out infinite alternate;transform-origin:70% 50%}
+  @keyframes swim{
+    0%{transform:translate(-14vw,0) rotate(-8deg);opacity:0}
+    6%{opacity:1}
+    60%{transform:translate(17vw,-9vh) rotate(-12deg);opacity:1}
+    70%{transform:translate(19vw,-10vh) rotate(-12deg);opacity:0}
+    100%{transform:translate(19vw,-10vh) rotate(-12deg);opacity:0}
+  }
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  .egret{left:0;top:16%;width:clamp(56px,5vw,86px);animation:fly 34s linear 4s infinite}
+  .egret img{transform:rotate(28deg);animation:glide 2.6s ease-in-out infinite alternate}
+  @keyframes fly{
+    0%{transform:translate(-10vw,6vh)}
+    55%{transform:translate(110vw,-4vh)}
+    100%{transform:translate(110vw,-4vh)}
+  }
+  @keyframes glide{from{transform:rotate(28deg) translateY(-4px)}to{transform:rotate(28deg) translateY(4px)}}
+  .drone{right:16%;top:24%;width:clamp(40px,3.4vw,58px);animation:hover 14s ease-in-out infinite}
+  .drone img{animation:bob 2.2s ease-in-out infinite alternate}
+  @keyframes hover{
+    0%,100%{transform:translate(0,0)}
+    25%{transform:translate(-5vw,2vh)}
+    50%{transform:translate(-2vw,6vh)}
+    75%{transform:translate(3vw,3vh)}
+  }
+  @keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+
   :global(.page:has(main.one) .mast){position:relative;z-index:4}
   :global(.page:has(main.one) .mast .sig){filter:drop-shadow(0 2px 10px rgba(3,10,30,.55))}
   :global(.page:has(main.one) .mast nav a){color:var(--ink);text-shadow:0 1px 10px rgba(3,10,30,.8)}
@@ -111,6 +147,8 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     .scene{position:absolute;height:100%}
     .scene-img{inset:0 0 auto 0;height:46svh}
     .scene-img img{object-position:72% 40%}
+    .gator{top:70%}
+    .drone{right:10%;top:30%}
     .scene-shade{background:linear-gradient(180deg,rgba(6,18,48,.4) 0%,rgba(6,18,48,0) 16%)}
     .scene{background:var(--bg)}
     .one{grid-template-rows:auto auto auto;align-content:end;padding-top:30svh;row-gap:16px}
