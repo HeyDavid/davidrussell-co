@@ -1,15 +1,15 @@
 ---
-/* Email signup for new essays.
-   ENDPOINT is empty until a list for davidrussell.co exists (the old beehiiv form posted to the
-   ScamCapital publication, so it is not reused). With no endpoint the form is hidden on the live
-   site and shows a "not connected yet" note on preview builds; it never collects an address it
-   cannot deliver. */
+/* Email signup. For now each signup is emailed to David through Web3Forms (his pick, Dec 9 2026:
+   "Inbox for now"); move the list into a real email tool once it is worth sending to.
+   WEB3FORMS_KEY is the public access key for davidrussell.co (Web3Forms keys are meant to sit in
+   page code). Until it is set, the form hides itself on the live site and shows a
+   "not connected yet" note on previews, so it never takes an address it cannot deliver. */
 interface Props { location?: string; variant?: "band" | "hero" }
 const { location = "home", variant = "band" } = Astro.props;
-const ENDPOINT = "";
+const WEB3FORMS_KEY = "";
 ---
 
-<section class={`subbox ${variant}`} data-endpoint={ENDPOINT} data-loc={location} aria-labelledby={`sub-h-${location}`}>
+<section class={`subbox ${variant}`} data-key={WEB3FORMS_KEY} data-loc={location} aria-labelledby={`sub-h-${location}`}>
   <div class="subbox-copy">
     <h2 class="sub-h" id={`sub-h-${location}`}>Things I’m trying</h2>
     <p>An occasional email about what I’m building, trying and figuring out, plus new essays. No schedule, and you can leave anytime.</p>
@@ -17,6 +17,7 @@ const ENDPOINT = "";
   <form class="subform" novalidate>
     <label class="sr" for={`sub-email-${location}`}>Email address</label>
     <input id={`sub-email-${location}`} name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" data-umami-event="subscribe_submit" data-umami-event-location={location}>Sign me up</button>
     <p class="subnote" role="status" aria-live="polite"></p>
   </form>
@@ -28,7 +29,7 @@ const ENDPOINT = "";
     var live=/(^|\.)davidrussell\.co$/.test(location.hostname);
     boxes.forEach(function(box){
       box.setAttribute("data-ready","1");
-      var ep=box.getAttribute("data-endpoint"), f=box.querySelector("form"), note=box.querySelector(".subnote"), btn=f.querySelector("button"), input=f.querySelector("input");
+      var ep=box.getAttribute("data-key"), f=box.querySelector("form"), note=box.querySelector(".subnote"), btn=f.querySelector("button"), input=f.querySelector("input");
       if(!ep&&live){ box.hidden=true; return; }
       f.addEventListener("submit",function(e){
         e.preventDefault();
@@ -36,8 +37,13 @@ const ENDPOINT = "";
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ note.textContent="That email doesn't look right."; input.focus(); return; }
         if(!ep){ note.textContent="Preview only: signups aren't connected to a list yet, so nothing was sent."; return; }
         btn.disabled=true; note.textContent="Adding you…";
-        var d=new FormData(); d.set("email",v); d.set("utm_source","davidrussell.co"); d.set("utm_medium",box.getAttribute("data-loc")||"");
-        fetch(ep,{method:"POST",mode:"no-cors",body:d}).then(function(){ note.textContent="You're on the list. Thanks."; f.reset(); }).catch(function(){ note.textContent="That didn't go through. Please try again."; }).finally(function(){ btn.disabled=false; });
+        if(f.querySelector(".hp").checked){ note.textContent="You're on the list. Thanks."; return; }
+        var body={access_key:ep,subject:"New signup on davidrussell.co",from_name:"davidrussell.co",email:v,signup_from:box.getAttribute("data-loc")||"",page:location.pathname};
+        fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
+          .then(function(r){ return r.json().catch(function(){ return {success:r.ok}; }); })
+          .then(function(j){ if(j&&j.success){ note.textContent="You're on the list. Thanks."; f.reset(); } else { note.textContent="That didn't go through. Please try again."; } })
+          .catch(function(){ note.textContent="That didn't go through. Please try again."; })
+          .finally(function(){ btn.disabled=false; });
       });
     });
   })();
@@ -55,6 +61,7 @@ const ENDPOINT = "";
   .subform button:hover{background:var(--accent-deep)}
   .subform button:disabled{opacity:.6;cursor:default}
   .subnote{flex-basis:100%;font-size:14.5px;color:var(--dim);min-height:1.4em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:760px){.subbox{grid-template-columns:minmax(0,1fr)}}
   /* hero: the main call to action on the one-screen home page */
