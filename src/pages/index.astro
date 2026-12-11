@@ -22,6 +22,7 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   <div class="scene" aria-hidden="true">
     <div class="scene-img">
       <img src="/assets/glades-top-1672.jpg" srcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <video class="scene-vid" muted loop playsinline preload="none" aria-hidden="true" poster="/assets/glades-top-1672.jpg"><source src="/assets/glades-loop.webm" type="video/webm"><source src="/assets/glades-loop.mp4" type="video/mp4"></video>
     </div>
     <div class="scene-shade"></div>
   </div>
@@ -56,6 +57,14 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
       <a href="/rss.xml">RSS</a>
     </footer>
   </main>
+  <script>
+    const v = document.querySelector<HTMLVideoElement>('.scene-vid');
+    if (v && document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.preload = 'auto';
+      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+      v.play().catch(() => {});
+    }
+  </script>
 
 </BaseLayout>
 
@@ -73,7 +82,9 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   /* scene: the illustration fills the screen and stays still; only the small creatures move */
   .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#2f8f86}
   .scene-img{position:absolute;inset:0}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:12% 50%}
+  .scene-img img,.scene-vid{width:100%;height:100%;object-fit:cover;object-position:12% 50%}
+  .scene-vid{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease)}
+  .scene-vid.on{opacity:1}
   html.motion .scene-img img{animation:fadein 1.2s var(--ease) both}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,48,.42) 0%,rgba(6,18,48,0) 15%)}
@@ -111,7 +122,7 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   @media (max-width:860px),(max-height:619px){
     .scene{position:absolute;height:100%}
     .scene-img{inset:0 0 auto 0;height:46svh}
-    .scene-img img{object-position:66% 50%}
+    .scene-img img,.scene-vid{object-position:66% 50%}
     .scene-shade{background:linear-gradient(180deg,rgba(6,18,48,.4) 0%,rgba(6,18,48,0) 16%)}
     .scene{background:var(--bg)}
     .one{grid-template-rows:auto auto auto;align-content:end;padding-top:30svh;row-gap:16px}
