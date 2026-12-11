@@ -181,7 +181,8 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   @media (max-width:860px),(max-height:619px){
     .scene{position:absolute;height:100%}
     .scene-img{inset:0 0 auto 0;height:44svh;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-    .scene-img img{object-position:78% 40%}
+    .scene-img{overflow:hidden}
+    .scene-img img{height:122%;object-position:78% 0}
     .one{display:grid;align-content:end;row-gap:26px;padding:38svh var(--pad) 28px;max-width:var(--max);margin:0 auto}
     .doors{display:grid;grid-template-columns:minmax(0,1fr)}
     .doors a{display:grid;gap:2px;padding:14px 0;color:#f2f6f5;text-shadow:none;border-top:1px solid rgba(230,246,242,.22)}
