@@ -73,30 +73,34 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     const root = document.documentElement;
     const img = document.querySelector<HTMLImageElement>('.scene-img img');
     function fit(range: number, cx: number, view: number, full: number, s: number) {
-      /* centre the words' area if it fits; if not, keep its far edge (the dock) and trim the near one */
-      const min = view - full * s, max = 0;
+      /* the art is wider than the screen: centre the words' area if it fits, else keep its far edge */
+      if (full * s <= view) return view - full * s;
+      const min = view - full * s;
       let o = view / 2 - cx * s;
       if (range * s > view) o = view - (cx + range / 2) * s - 8;
-      return Math.min(max, Math.max(min, o));
+      return Math.min(0, Math.max(min, o));
     }
     function place() {
       if (!img) return;
-      if (!wide.matches) { img.style.objectPosition = ''; return; }
+      if (!wide.matches) { img.removeAttribute('style'); return; }
       const w = innerWidth, h = innerHeight;
-      const s = Math.max(w / IW, h / IH);
+      /* fill the screen, but never crop away the top sign or the dock plaques; on very wide screens the
+         painting sits to the right and its open water carries on to the left edge */
+      const s = Math.max(h / IH, Math.min(w / IW, h / (KEEP.y1 - KEEP.y0)));
       const ox = fit(KEEP.x1 - KEEP.x0, (KEEP.x0 + KEEP.x1) / 2, w, IW, s);
       const oy = fit(KEEP.y1 - KEEP.y0, (KEEP.y0 + KEEP.y1) / 2, h, IH, s);
-      img.style.objectPosition = `${ox}px ${oy}px`;
+      img.style.cssText = `position:absolute;left:${ox}px;top:${oy}px;width:${IW * s}px;height:${IH * s}px;max-width:none;object-fit:fill`;
+      img.classList.toggle('edge', ox > 0);
       root.style.setProperty('--s', String(s));
       root.style.setProperty('--ox', ox + 'px');
       root.style.setProperty('--oy', oy + 'px');
-      /* open water: from the left edge to about x 700, from the top down to the dock at y 770 */
-      const left = Math.max(40, ox + 70 * s);
+      /* open water: from the left edge to about x 700 of the art, from the top down to the dock at y 770 */
+      const left = Math.max(48, Math.min(ox + 70 * s, 120));
       const right = ox + 700 * s;
-      const top = Math.max(96, oy + 20 * s), bottom = oy + 770 * s;
+      const top = Math.max(110, oy + 20 * s), bottom = oy + 770 * s;
       root.style.setProperty('--wl', left + 'px');
-      root.style.setProperty('--ww', Math.max(320, right - left) + 'px');
-      root.style.setProperty('--wy', ((top + bottom) / 2 - 18) + 'px');
+      root.style.setProperty('--ww', Math.max(340, right - left) + 'px');
+      root.style.setProperty('--wy', ((top + bottom) / 2 - 10) + 'px');
       root.style.setProperty('--wb', bottom + 'px');
     }
     place();
@@ -121,6 +125,8 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
   :global(.page:has(main.one) .mast){position:relative;z-index:4}
   :global(.page:has(main.one) .mast nav a){color:var(--ink)}
+  /* where the painting sits to the right on very wide screens, its left edge melts into the water colour */
+  .scene-img :global(img.edge){-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px);mask-image:linear-gradient(90deg,transparent,#000 90px)}
 
   /* words on the water: plain type, no boxes */
   .one{position:relative;z-index:2;flex:1;width:100%}
@@ -155,6 +161,7 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     :global(html:has(main.one)),:global(body:has(main.one)){overflow:hidden}
     :global(.page:has(main.one)){height:100svh}
     :global(.page:has(main.one) .mast nav),:global(.page:has(main.one) .mast .mast-menu){display:none}
+    :global(.page:has(main.one) .mast-in){max-width:none;margin:0;padding-left:var(--wl,48px)}
 
     .one-copy{position:fixed;z-index:2;left:var(--wl,48px);top:var(--wy,45vh);transform:translateY(-50%);width:min(540px,var(--ww,520px))}
 
