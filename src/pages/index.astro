@@ -15,178 +15,133 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/glades-stage-1672.jpg" imagesrcset="/assets/glades-stage-1000.jpg 1000w, /assets/glades-stage-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/home-beach-1600.jpg" imagesrcset="/assets/home-beach-960.jpg 960w, /assets/home-beach-1600.jpg 1600w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
-  <div class="scene" aria-hidden="true">
-    <div class="scene-img">
-      <img src="/assets/glades-stage-1672.jpg" srcset="/assets/glades-stage-1000.jpg 1000w, /assets/glades-stage-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-    </div>
-  </div>
-
-  <!-- the menu, written on the four blank signs that hang from the boardwalk rail (laptops and up) -->
-  <nav class="signs" aria-label="Site">
-    <a class="sign" href="/writing/" style="--x:1320;--y:73">Writing</a>
-    <a class="sign" href="/ventures/" style="--x:1389;--y:182">Ventures</a>
-    <a class="sign" href="/background/" style="--x:1458;--y:297">About</a>
-    <a class="sign" href="/work-with-me/marketing/" style="--x:1537;--y:418">Work with me</a>
-  </nav>
-
   <Header />
-  <main class="one">
-    <div class="one-copy">
-      <h1>Hi, I’m David.</h1>
-      <p class="lede">I run a marketing company and write about AI, work and living well.</p>
-      <div class="one-sub"><Subscribe location="home" variant="hero" /></div>
-    </div>
+  <main class="home">
+    <!-- screen one: the beach, a hello and the one clear ask (the email list) -->
+    <section class="screen s-beach" aria-label="Hello">
+      <div class="bg" aria-hidden="true">
+        <img src="/assets/home-beach-1600.jpg" srcset="/assets/home-beach-960.jpg 960w, /assets/home-beach-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        <video muted playsinline loop preload="none" poster="/assets/home-beach-1600.jpg" data-src="/assets/home-beach-loop.mp4"></video>
+      </div>
+      <div class="wrap s-copy">
+        <h1>Hi, I’m David.</h1>
+        <p class="lede">I run a marketing company and write about AI, work and living well.</p>
+        <div class="cta"><Subscribe location="home" variant="hero" /></div>
+      </div>
+      <a class="next" href="#writing">Latest writing <span aria-hidden="true">&darr;</span></a>
+    </section>
 
-    <!-- three doors, carved into the three plaques on the dock -->
-    <nav class="doors" aria-label="Start here">
-      {latest && <a href={`/writing/${latest.id}/`} style="--x:320;--y:863" data-umami-event="door_click" data-umami-event-door="essay">
-        <span class="d-k">Latest essay</span>
-        <span class="d-t">{latest.data.title} <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>}
-      <a href="https://letschatmarketing.com" target="_blank" rel="noopener" style="--x:836;--y:863" data-umami-event="door_click" data-umami-event-door="letschat">
-        <span class="d-k">My company</span>
-        <span class="d-t">Let’s Chat Marketing <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a href="/work-with-me/marketing/" style="--x:1353;--y:863" data-umami-event="door_click" data-umami-event-door="work">
-        <span class="d-k">Hire me</span>
-        <span class="d-t">Work with me <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-    </nav>
-
-    <footer class="one-foot">
-      <span>South Florida</span>
-      <a href="mailto:david@letschatmarketing.com">Email</a>
-      <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="/rss.xml">RSS</a>
-    </footer>
+    <!-- screen two: the Everglades, where to go from here -->
+    <section class="screen s-glades" id="writing" aria-label="Start here">
+      <div class="bg" aria-hidden="true">
+        <img src="/assets/home-glades-1600.jpg" srcset="/assets/home-glades-960.jpg 960w, /assets/home-glades-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" poster="/assets/home-glades-1600.jpg" data-src="/assets/home-glades-loop.mp4"></video>
+      </div>
+      <div class="wrap s-copy">
+        {latest && <a class="essay" href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
+          <span class="k">Latest essay</span>
+          <span class="t">{latest.data.title} <span class="a" aria-hidden="true">&rarr;</span></span>
+        </a>}
+        <nav class="doors" aria-label="Start here">
+          <a href="/writing/">All writing <span class="a" aria-hidden="true">&rarr;</span></a>
+          <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">Let’s Chat Marketing <span class="a" aria-hidden="true">&rarr;</span></a>
+          <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">Work with me <span class="a" aria-hidden="true">&rarr;</span></a>
+        </nav>
+      </div>
+      <footer class="wrap foot-line">
+        <span>South Florida</span>
+        <a href="mailto:david@letschatmarketing.com">Email</a>
+        <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/rss.xml">RSS</a>
+      </footer>
+    </section>
   </main>
-  <script>
-    /* Lays the words onto the painting. The art is cropped to fill the screen; this works out the crop
-       so the menu lands on the hanging signs, the doors on the dock plaques, and the copy on open water. */
-    const IW = 1672, IH = 941;
-    const KEEP = { x0: 100, x1: 1640, y0: 30, y1: 925 }; /* the part of the art that holds words */
-    const wide = matchMedia('(min-width:861px) and (min-height:620px)');
-    const root = document.documentElement;
-    const img = document.querySelector<HTMLImageElement>('.scene-img img');
-    function fit(range: number, cx: number, view: number, full: number, s: number) {
-      /* the art is wider than the screen: centre the words' area if it fits, else keep its far edge */
-      if (full * s <= view) return view - full * s;
-      const min = view - full * s;
-      let o = view / 2 - cx * s;
-      if (range * s > view) o = view - (cx + range / 2) * s - 8;
-      return Math.min(0, Math.max(min, o));
-    }
-    function place() {
-      if (!img) return;
-      if (!wide.matches) { img.removeAttribute('style'); return; }
-      const w = innerWidth, h = innerHeight;
-      /* fill the screen, but never crop away the top sign or the dock plaques; on very wide screens the
-         painting sits to the right and its open water carries on to the left edge */
-      const s = Math.max(h / IH, Math.min(w / IW, h / (KEEP.y1 - KEEP.y0)));
-      const ox = fit(KEEP.x1 - KEEP.x0, (KEEP.x0 + KEEP.x1) / 2, w, IW, s);
-      const oy = fit(KEEP.y1 - KEEP.y0, (KEEP.y0 + KEEP.y1) / 2, h, IH, s);
-      img.style.cssText = `position:absolute;left:${ox}px;top:${oy}px;width:${IW * s}px;height:${IH * s}px;max-width:none;object-fit:fill`;
-      img.classList.toggle('edge', ox > 0);
-      root.style.setProperty('--s', String(s));
-      root.style.setProperty('--ox', ox + 'px');
-      root.style.setProperty('--oy', oy + 'px');
-      /* open water: from the left edge to about x 700 of the art, from the top down to the dock at y 770 */
-      const left = Math.max(48, Math.min(ox + 70 * s, 120));
-      const right = ox + 700 * s;
-      const top = Math.max(110, oy + 20 * s), bottom = oy + 770 * s;
-      root.style.setProperty('--wl', left + 'px');
-      root.style.setProperty('--ww', Math.max(340, right - left) + 'px');
-      root.style.setProperty('--wy', ((top + bottom) / 2 - 10) + 'px');
-      root.style.setProperty('--wb', bottom + 'px');
-    }
-    place();
-    addEventListener('resize', place, { passive: true });
-    wide.addEventListener('change', place);
-  </script>
 
+  <script>
+    /* Each screen is a slow ambient loop. A loop loads and plays only while its screen is on view,
+       and never for visitors who ask for less motion; they keep the still picture. */
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vids = [...document.querySelectorAll<HTMLVideoElement>('.screen video')];
+    if (!still && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            v.play().then(() => v.classList.add('on')).catch(() => {});
+          } else v.pause();
+        }
+      }, { threshold: 0.2 });
+      vids.forEach((v) => io.observe(v));
+    }
+  </script>
 </BaseLayout>
 
 <style>
-  /* the whole page is one screen on laptops and desktops */
-  :global(html:has(main.one)){height:100%}
-  :global(body:has(main.one)){min-height:100%;background:#00525b}
-  :global(.page:has(main.one)){position:relative;min-height:100svh;display:flex;flex-direction:column}
+  /* the home page is a short run of full screens; the header floats over the pictures */
+  :global(html:has(main.home)){scroll-snap-type:y proximity;background:#dfe9ee}
+  :global(body:has(main.home)){background:#dfe9ee}
+  :global(.page:has(main.home) .mast){position:fixed;left:0;right:0;top:0;margin-bottom:0;--sig:#0f2430}
+  :global(.page:has(main.home) .mast::before){display:none}
+  :global(.page:has(main.home) .mast nav a),:global(.page:has(main.home) .mast nav a.cta){color:#0f2430;font-weight:600}
+  :global(.page:has(main.home) .mast-menu span),:global(.page:has(main.home) .mast-menu span::before),:global(.page:has(main.home) .mast-menu span::after){background:#0f2430}
+  :global(.page:has(main.home) .mast-menu.open span){background:transparent}
 
-  /* scene: the painting fills the screen and stays still */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#00525b}
-  .scene-img{position:absolute;inset:0}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-  html.motion .scene-img img{animation:fadein 1.2s var(--ease) both}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .home{--ink-d:#0f2430;color:var(--ink-d)}
+  .screen{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+  .bg{position:absolute;inset:0;z-index:-1}
+  .bg img,.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bg video{opacity:0;transition:opacity 1.4s var(--ease)}
+  .bg video.on{opacity:1}
+  /* a soft daylight wash on the side where the words sit, so they read over any frame */
+  .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,246,248,.62) 0%,rgba(240,246,248,.34) 38%,rgba(240,246,248,0) 62%)}
+  .wrap{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .s-copy{padding-top:calc(var(--sig-h) * var(--sig-k) + 40px)}
 
-  :global(.page:has(main.one) .mast){position:relative;z-index:4}
-  :global(.page:has(main.one) .mast nav a){color:var(--ink)}
-  /* where the painting sits to the right on very wide screens, its left edge melts into the water colour */
-  .scene-img :global(img.edge){-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px);mask-image:linear-gradient(90deg,transparent,#000 90px)}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(52px,6.4vw,96px);line-height:.98;color:var(--ink-d)}
+  .lede{margin-top:18px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2.1vw,30px);line-height:1.24;max-width:24ch;color:#1d3743}
+  .cta{margin-top:clamp(28px,5vh,48px);max-width:520px}
+  .cta :global(.subbox.hero h2.sub-h){color:var(--ink-d);font-weight:700}
+  .cta :global(.subbox.hero .subbox-copy p){color:#2b4652;font-size:17px}
+  .cta :global(.subbox.hero .subform input){background:rgba(255,255,255,.82);border:1px solid rgba(15,36,48,.28);color:var(--ink-d);border-radius:999px;padding:15px 22px}
+  .cta :global(.subbox.hero .subform input::placeholder){color:#5d7480}
+  .cta :global(.subbox.hero .subform button){background:var(--ink-d);color:#fff;border-radius:999px;padding:15px 28px;font-weight:700}
+  .cta :global(.subbox.hero .subform button:hover){background:#1f4a5c}
+  .cta :global(.subbox.hero .subnote){color:#2b4652}
+  html.motion .s-beach .s-copy>*{animation:rise 1s var(--ease) both}
+  html.motion .s-beach .s-copy>*:nth-child(2){animation-delay:.08s}
+  html.motion .s-beach .s-copy>*:nth-child(3){animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* words on the water: plain type, no boxes */
-  .one{position:relative;z-index:2;flex:1;width:100%}
-  .one-copy,.one-foot{color:#f2f6f5;text-shadow:0 1px 2px rgba(0,30,36,.45)}
-  .one h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(44px,4.6vw,72px);line-height:1;color:#fff}
-  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(21px,1.9vw,28px);line-height:1.24;color:#e6f1ef;max-width:22ch}
-  .one-sub{margin-top:clamp(22px,3.6vh,38px)}
-  .one-sub :global(.subbox.hero .subbox-copy p){color:#d3e6e3}
-  .one-sub :global(.subbox.hero .subform input){background:rgba(0,40,46,.5);border-color:rgba(230,246,242,.4)}
-  .one-sub :global(.subbox.hero .subform button){background:#f4d79f;color:#3a2412;text-shadow:none}
-  .one-sub :global(.subbox.hero .subform button:hover){background:#ffe4b0}
-  html.motion .one-copy>*{animation:rise .9s var(--ease) both}
-  html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
-  html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .next{position:absolute;left:50%;bottom:clamp(18px,3vh,30px);transform:translateX(-50%);font-weight:600;font-size:15px;color:var(--ink-d);padding:8px 4px}
+  .next:hover{color:#1f4a5c}
 
-  /* links on wood: dark brown, as if painted onto the boards */
-  .sign,.doors a{color:#3a2412;text-shadow:0 1px 0 rgba(255,238,205,.6)}
-  .signs{display:none}
+  .s-glades{justify-content:flex-start}
+  .s-glades .s-copy{flex:1}
+  .essay{display:grid;gap:6px;max-width:20ch}
+  .k{font-size:16px;font-weight:600;color:#2b4652}
+  .t{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;font-size:clamp(40px,4.8vw,72px);line-height:1.02;color:var(--ink-d)}
+  .a{display:inline-block;transition:transform .35s var(--ease)}
+  .essay:hover .a,.doors a:hover .a{transform:translateX(4px)}
+  .doors{margin-top:clamp(28px,5vh,52px);display:flex;flex-wrap:wrap;gap:12px 36px}
+  .doors a{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(19px,1.6vw,23px);color:var(--ink-d);border-bottom:2px solid rgba(15,36,48,.28);padding-bottom:4px;transition:border-color .3s var(--ease)}
+  .doors a:hover{border-color:var(--ink-d)}
+  .foot-line{display:flex;gap:22px;flex-wrap:wrap;padding-bottom:clamp(18px,3vh,30px);font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .foot-line a{color:#fff}
+  .foot-line a:hover{text-decoration:underline}
 
-  .d-k{font-size:14px;color:inherit;opacity:.78}
-  .d-t{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(18px,1.5vw,22px);line-height:1.18}
-  .d-a{display:inline-block;transition:transform .35s var(--ease)}
-  .doors a:hover .d-a{transform:translateX(3px)}
-
-  .one-foot{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
-  .one-foot a{color:inherit;text-decoration:underline;text-decoration-color:rgba(242,246,245,.35);text-underline-offset:3px;transition:text-decoration-color .3s var(--ease)}
-  .one-foot a:hover{color:#fff;text-decoration-color:#fff}
-
-  /* laptops and up: every piece is placed on the painting itself */
-  @media (min-width:861px) and (min-height:620px){
-    :global(html:has(main.one)),:global(body:has(main.one)){overflow:hidden}
-    :global(.page:has(main.one)){height:100svh}
-    :global(.page:has(main.one) .mast nav),:global(.page:has(main.one) .mast .mast-menu){display:none}
-    :global(.page:has(main.one) .mast-in){max-width:none;margin:0;padding-left:var(--wl,48px)}
-
-    .one-copy{position:fixed;z-index:2;left:var(--wl,48px);top:var(--wy,45vh);transform:translateY(-50%);width:min(540px,var(--ww,520px))}
-
-    .signs{display:block;position:fixed;inset:0;z-index:3;pointer-events:none}
-    .sign,.doors a{position:fixed;left:calc(var(--ox) + var(--x) * var(--s) * 1px);top:calc(var(--oy) + var(--y) * var(--s) * 1px);transform:translate(-50%,-50%);pointer-events:auto;transition:transform .35s var(--ease),color .3s var(--ease)}
-    .sign{width:calc(150px * var(--s));padding:12px 4px;text-align:center;white-space:nowrap;font-family:var(--disp);font-weight:700;letter-spacing:-.01em;font-size:clamp(14px,calc(18px * var(--s)),21px);line-height:1}
-    .sign:hover,.doors a:hover{transform:translate(-50%,-50%) translateY(-2px);color:#1c0f05}
-    .sign:focus-visible,.doors a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
-
-    .doors a{z-index:3;width:calc(360px * var(--s));height:calc(96px * var(--s));display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center}
-    .doors .d-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-    .one-foot{position:fixed;z-index:2;left:var(--wl,48px);top:calc(var(--wb,90vh) - 40px)}
+  /* phones: the words sit in the sky at the top, the wash runs top to bottom instead */
+  @media (max-width:720px){
+    .screen{justify-content:flex-start}
+    .bg::after{background:linear-gradient(180deg,rgba(240,246,248,.7) 0%,rgba(240,246,248,.45) 45%,rgba(240,246,248,0) 72%)}
+    .s-beach .bg img,.s-beach .bg video{object-position:22% 50%}
+    .s-glades .bg img,.s-glades .bg video{object-position:30% 50%}
+    .s-copy{padding-top:calc(var(--sig-h) * var(--sig-k) + 28px)}
+    .doors{flex-direction:column;gap:14px;align-items:flex-start}
   }
-
-  /* phones and short screens: the painting sits on top, the words follow on water-coloured ground */
-  @media (max-width:860px),(max-height:619px){
-    .scene{position:absolute;height:100%}
-    .scene-img{inset:0 0 auto 0;height:44svh;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-    .scene-img{overflow:hidden}
-    .scene-img img{height:122%;object-position:78% 0}
-    .one{display:grid;align-content:end;row-gap:26px;padding:38svh var(--pad) 28px;max-width:var(--max);margin:0 auto}
-    .doors{display:grid;grid-template-columns:minmax(0,1fr)}
-    .doors a{display:grid;gap:2px;padding:14px 0;color:#f2f6f5;text-shadow:none;border-top:1px solid rgba(230,246,242,.22)}
-    .doors a:last-child{border-bottom:1px solid rgba(230,246,242,.22)}
-    .one-foot{color:#cfe2df}
-  }
+  @media (prefers-reduced-motion:reduce){ .bg video{display:none} }
 </style>
