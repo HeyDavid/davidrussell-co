@@ -15,17 +15,24 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
 
 <BaseLayout title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/glades-top-1672.jpg" imagesrcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/glades-signs-1672.jpg" imagesrcset="/assets/glades-signs-1000.jpg 1000w, /assets/glades-signs-1672.jpg 1672w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
   <div class="scene" aria-hidden="true">
     <div class="scene-img">
-      <img src="/assets/glades-top-1672.jpg" srcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-      <video class="scene-vid" muted loop playsinline preload="none" aria-hidden="true" poster="/assets/glades-top-1672.jpg"><source src="/assets/glades-loop.webm" type="video/webm"><source src="/assets/glades-loop.mp4" type="video/mp4"></video>
+      <img src="/assets/glades-signs-1672.jpg" srcset="/assets/glades-signs-1000.jpg 1000w, /assets/glades-signs-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
     </div>
     <div class="scene-shade"></div>
   </div>
+
+  <!-- the menu written on the four blank sign boards painted on the boardwalk (laptops and up) -->
+  <nav class="signs" aria-label="Site">
+    <a class="sign" href="/writing/" style="--x:1185;--y:76">Writing</a>
+    <a class="sign" href="/ventures/" style="--x:1277;--y:198">Ventures</a>
+    <a class="sign" href="/background/" style="--x:1376;--y:323">About</a>
+    <a class="sign" href="/work-with-me/marketing/" style="--x:1482;--y:449">Work with me</a>
+  </nav>
 
   <Header />
   <main class="one">
@@ -58,12 +65,18 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
     </footer>
   </main>
   <script>
-    const v = document.querySelector<HTMLVideoElement>('.scene-vid');
-    if (v && document.documentElement.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      v.preload = 'auto';
-      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-      v.play().catch(() => {});
+    const layer = document.querySelector<HTMLElement>('.signs');
+    const IW = 1672, IH = 941, PX = 0.12, PY = 0.5;
+    function place() {
+      if (!layer) return;
+      const w = innerWidth, h = innerHeight;
+      const s = Math.max(w / IW, h / IH);
+      layer.style.setProperty('--s', String(s));
+      layer.style.setProperty('--ox', ((w - IW * s) * PX) + 'px');
+      layer.style.setProperty('--oy', ((h - IH * s) * PY) + 'px');
     }
+    place();
+    addEventListener('resize', place, { passive: true });
   </script>
 
 </BaseLayout>
@@ -103,6 +116,17 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
   html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* signs: links sit on the painted boards, positioned from the art's own pixel coordinates */
+  .signs{display:none}
+  @media (min-width:861px) and (min-height:620px){
+    .signs{display:block;position:fixed;inset:0;z-index:3;pointer-events:none}
+    .sign{position:absolute;left:calc(var(--ox) + var(--x) * var(--s) * 1px);top:calc(var(--oy) + var(--y) * var(--s) * 1px);transform:translate(-50%,-50%);width:calc(100px * var(--s));text-align:center;pointer-events:auto;
+      font-family:var(--disp);font-weight:700;letter-spacing:-.01em;font-size:clamp(13px,calc(15px * var(--s)),17px);line-height:1;color:#3a2412;text-shadow:0 1px 0 rgba(255,236,200,.55);padding:10px 4px;border-radius:6px;transition:transform .35s var(--ease),color .3s var(--ease)}
+    .sign:hover{transform:translate(-50%,-50%) translateY(-2px) rotate(-1deg);color:#1c0f05}
+    .sign:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    :global(.page:has(main.one) .mast nav),:global(.page:has(main.one) .mast .mast-menu){display:none}
+  }
 
   /* three doors: the places worth going from here */
   .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px clamp(18px,2vw,28px) 14px;border-radius:18px;background:rgba(4,34,42,.52);--bf:blur(18px) saturate(1.25);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);border:1px solid rgba(214,244,236,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 50px -28px rgba(2,18,22,.55)}
