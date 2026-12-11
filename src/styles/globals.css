@@ -1,18 +1,19 @@
 /* ============================================================================
-   davidrussell.co, Deep water (Dec 2026): deep navy ground, cool white ink,
-   soft periwinkle accent, Funnel Display headlines + Funnel Sans text.
+   davidrussell.co, Daylight (Dec 11 2026): pale sky ground, deep water ink,
+   sea-teal accent, Funnel Display headlines + Funnel Sans text.
    Old variable names (--grot, --disp, --line, --ink-soft…) are kept so inner
    pages pick up the palette without edits.
    ========================================================================== */
 
 :root{
-  color-scheme:dark;
-  --bg:#0A1424; --bg2:#0F1D33; --bg3:#162843; --glass:rgba(10,20,36,.94);
-  --ink:#E7EDF7; --ink-soft:#C5D0E2; --dim:#AAB8CF; --faint:#8C9BB5;
-  --line:rgba(231,237,247,.2); --line-soft:rgba(231,237,247,.1); --line-strong:rgba(231,237,247,.34);
-  --accent:#AFC3FF; --accent-deep:#93ADFF; --on-accent:#0A1424;
-  --band:#060D19; --band-ink:#E7EDF7; --band-dim:#9CACC6; --band-line:rgba(231,237,247,.14);
-  --sig:#EFF3FA; --band-sig:#EFF3FA;
+  color-scheme:light;
+  /* Daylight (Dec 11 2026): pale sky ground and deep water ink, to match the beach and Everglades home */
+  --bg:#EEF3F5; --bg2:#E3ECF0; --bg3:#D5E3E9; --glass:rgba(238,243,245,.92);
+  --ink:#0F2430; --ink-soft:#2B4652; --dim:#486270; --faint:#667F8B;
+  --line:rgba(15,36,48,.16); --line-soft:rgba(15,36,48,.08); --line-strong:rgba(15,36,48,.3);
+  --accent:#0B6B78; --accent-deep:#08515B; --on-accent:#FFFFFF;
+  --band:#0F2430; --band-ink:#EEF3F5; --band-dim:#A9BEC7; --band-line:rgba(238,243,245,.16);
+  --sig:#0F2430; --band-sig:#EEF3F5;
   --disp:"Funnel Display","Segoe UI",Arial,sans-serif; --disp-w:600; --disp-track:-.025em;
   --grot:"Funnel Sans","Segoe UI",Arial,sans-serif;
 }

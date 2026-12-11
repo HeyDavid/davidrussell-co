@@ -13,111 +13,135 @@ const title = "David Russell";
 const description = "David Russell runs Let’s Chat Marketing in South Florida and writes about AI, work and living well.";
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image="/og/home-2026-12.jpg">
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/glades-top-1672.jpg" imagesrcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/home-beach-1600.jpg" imagesrcset="/assets/home-beach-960.jpg 960w, /assets/home-beach-1600.jpg 1600w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
-  <div class="scene" aria-hidden="true">
-    <div class="scene-img">
-      <img src="/assets/glades-top-1672.jpg" srcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-    </div>
-    <div class="scene-shade"></div>
-  </div>
-
   <Header />
-  <main class="one">
-    <div class="one-copy">
-      <h1>Hi, I’m David.</h1>
-      <p class="lede">I run a marketing company and write about AI, work and living well.</p>
-      <div class="one-sub"><Subscribe location="home" variant="hero" /></div>
-    </div>
+  <main class="home">
+    <!-- screen one: the beach, a hello and the one clear ask (the email list) -->
+    <section class="screen s-beach" aria-label="Hello">
+      <div class="bg" aria-hidden="true">
+        <img src="/assets/home-beach-1600.jpg" srcset="/assets/home-beach-960.jpg 960w, /assets/home-beach-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        <video muted playsinline loop preload="none" poster="/assets/home-beach-1600.jpg" data-src="/assets/home-beach-loop.mp4"></video>
+      </div>
+      <div class="wrap s-copy">
+        <h1>Hi, I’m David.</h1>
+        <p class="lede">I run a marketing company and write about AI, work and living well.</p>
+        <div class="cta"><Subscribe location="home" variant="hero" /></div>
+      </div>
+      <a class="next" href="#writing">Latest writing <span aria-hidden="true">&darr;</span></a>
+    </section>
 
-    <nav class="doors" aria-label="Start here">
-      {latest && <a href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
-        <span class="d-k">Latest essay</span>
-        <span class="d-t">{latest.data.title} <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>}
-      <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">
-        <span class="d-k">My company</span>
-        <span class="d-t">Let’s Chat Marketing <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">
-        <span class="d-k">Hire me</span>
-        <span class="d-t">Work with me <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-    </nav>
-
-    <footer class="one-foot">
-      <span>South Florida</span>
-      <a href="mailto:david@letschatmarketing.com">Email</a>
-      <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="/rss.xml">RSS</a>
-    </footer>
+    <!-- screen two: the Everglades, where to go from here -->
+    <section class="screen s-glades" id="writing" aria-label="Start here">
+      <div class="bg" aria-hidden="true">
+        <img src="/assets/home-glades-1600.jpg" srcset="/assets/home-glades-960.jpg 960w, /assets/home-glades-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" poster="/assets/home-glades-1600.jpg" data-src="/assets/home-glades-loop.mp4"></video>
+      </div>
+      <div class="wrap s-copy">
+        {latest && <a class="latest" href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
+          <span class="k">Latest essay</span>
+          <span class="t">{latest.data.title} <span class="a" aria-hidden="true">&rarr;</span></span>
+        </a>}
+        <nav class="doors" aria-label="Start here">
+          <a href="/writing/">All writing <span class="a" aria-hidden="true">&rarr;</span></a>
+          <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">Let’s Chat Marketing <span class="a" aria-hidden="true">&rarr;</span></a>
+          <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">Work with me <span class="a" aria-hidden="true">&rarr;</span></a>
+        </nav>
+      </div>
+      <footer class="wrap foot-line">
+        <span>South Florida</span>
+        <a href="mailto:david@letschatmarketing.com">Email</a>
+        <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/rss.xml">RSS</a>
+      </footer>
+    </section>
   </main>
 
+  <script>
+    /* Each screen is a slow ambient loop. A loop loads and plays only while its screen is on view,
+       and never for visitors who ask for less motion; they keep the still picture. */
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vids = [...document.querySelectorAll<HTMLVideoElement>('.screen video')];
+    if (!still && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            v.play().then(() => v.classList.add('on')).catch(() => {});
+          } else v.pause();
+        }
+      }, { threshold: 0.2 });
+      vids.forEach((v) => io.observe(v));
+    }
+  </script>
 </BaseLayout>
 
 <style>
-  /* the whole page is one screen on laptops and desktops */
-  :global(html:has(main.one)){height:100%}
-  :global(body:has(main.one)){min-height:100%;background:var(--bg)}
-  :global(.page:has(main.one)){position:relative;min-height:100svh;display:flex;flex-direction:column}
-  @media (min-width:861px) and (min-height:620px){
-    :global(html:has(main.one)),:global(body:has(main.one)){overflow:hidden}
-    :global(.page:has(main.one)){height:100svh}
+  /* the home page is a short run of full screens; the header floats over the pictures */
+  :global(html:has(main.home)){scroll-snap-type:y proximity;background:#dfe9ee}
+  :global(body:has(main.home)){background:#dfe9ee}
+  :global(.page:has(main.home) .mast){position:fixed;left:0;right:0;top:0;margin-bottom:0;--sig:#0f2430}
+  :global(.page:has(main.home) .mast::before){display:none}
+  :global(.page:has(main.home) .mast nav a),:global(.page:has(main.home) .mast nav a.cta){color:#0f2430;font-weight:600}
+  :global(.page:has(main.home) .mast-menu span),:global(.page:has(main.home) .mast-menu span::before),:global(.page:has(main.home) .mast-menu span::after){background:#0f2430}
+  :global(.page:has(main.home) .mast-menu.open span){background:transparent}
+
+  .home{--ink-d:#0f2430;color:var(--ink-d)}
+  .screen{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+  .bg{position:absolute;inset:0;z-index:-1}
+  .bg img,.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bg video{opacity:0;transition:opacity 1.4s var(--ease)}
+  .bg video.on{opacity:1}
+  /* a soft daylight wash on the side where the words sit, so they read over any frame */
+  .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,246,248,.62) 0%,rgba(240,246,248,.34) 38%,rgba(240,246,248,0) 62%)}
+  .wrap{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .s-copy{padding-top:calc(var(--sig-h) * var(--sig-k) + 40px)}
+
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(52px,6.4vw,96px);line-height:.98;color:var(--ink-d)}
+  .lede{margin-top:18px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2.1vw,30px);line-height:1.24;max-width:24ch;color:#1d3743}
+  .cta{margin-top:clamp(28px,5vh,48px);max-width:520px}
+  .cta :global(.subbox.hero h2.sub-h){color:var(--ink-d)!important;font-weight:700!important}
+  .cta :global(.subbox.hero .subbox-copy p){color:#2b4652!important;font-size:17px!important}
+  .cta :global(.subbox.hero .subform input){background:rgba(255,255,255,.82)!important;border:1px solid rgba(15,36,48,.28)!important;color:var(--ink-d)!important;border-radius:999px!important;padding:15px 22px!important}
+  .cta :global(.subbox.hero .subform input::placeholder){color:#5d7480!important}
+  .cta :global(.subbox.hero .subform button){background:var(--ink-d)!important;color:#fff!important;border-radius:999px!important;padding:15px 28px!important;font-weight:700!important}
+  .cta :global(.subbox.hero .subform button:hover){background:#1f4a5c!important}
+  .cta :global(.subbox.hero .subnote){color:#2b4652!important}
+  html.motion .s-beach .s-copy>*{animation:rise 1s var(--ease) both}
+  html.motion .s-beach .s-copy>*:nth-child(2){animation-delay:.08s}
+  html.motion .s-beach .s-copy>*:nth-child(3){animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .next{position:absolute;left:50%;bottom:clamp(18px,3vh,30px);transform:translateX(-50%);font-weight:600;font-size:15px;color:var(--ink-d);padding:8px 4px}
+  .next:hover{color:#1f4a5c}
+
+  .s-glades{justify-content:flex-start}
+  .s-glades .s-copy{flex:1;padding-top:calc(var(--sig-h) + 18vh)}
+  .latest{display:grid;gap:6px;max-width:min(980px,100%)}
+  .k{font-size:16px;font-weight:600;color:#2b4652}
+  .t{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;font-size:clamp(40px,4.8vw,72px);line-height:1.02;color:var(--ink-d)}
+  .a{display:inline-block;transition:transform .35s var(--ease)}
+  .latest:hover .a,.doors a:hover .a{transform:translateX(4px)}
+  .doors{margin-top:clamp(28px,5vh,52px);display:flex;flex-wrap:wrap;gap:12px 36px}
+  .doors a{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(19px,1.6vw,23px);color:var(--ink-d);border-bottom:2px solid rgba(15,36,48,.28);padding-bottom:4px;transition:border-color .3s var(--ease)}
+  .doors a:hover{border-color:var(--ink-d)}
+  .foot-line{display:flex;gap:22px;flex-wrap:wrap;padding-bottom:clamp(18px,3vh,30px);font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .foot-line a{color:#fff}
+  .foot-line a:hover{text-decoration:underline}
+
+  /* phones: the words sit in the sky at the top, the wash runs top to bottom instead */
+  @media (max-width:720px){
+    .screen{justify-content:flex-start}
+    .bg::after{background:linear-gradient(180deg,rgba(240,246,248,.7) 0%,rgba(240,246,248,.45) 45%,rgba(240,246,248,0) 72%)}
+    .s-beach .bg img,.s-beach .bg video{object-position:22% 50%}
+    .s-glades .bg img,.s-glades .bg video{object-position:30% 50%}
+    .s-copy{padding-top:calc(var(--sig-h) * var(--sig-k) + 28px)}
+    .doors{flex-direction:column;gap:14px;align-items:flex-start}
   }
-
-  /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
-  /* scene: the illustration fills the screen and stays still; only the small creatures move */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#2f8f86}
-  .scene-img{position:absolute;inset:0}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:12% 50%}
-  html.motion .scene-img img{animation:fadein 1.2s var(--ease) both}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,48,.42) 0%,rgba(6,18,48,0) 15%)}
-
-  :global(.page:has(main.one) .mast){position:relative;z-index:4}
-  :global(.page:has(main.one) .mast .sig){filter:drop-shadow(0 2px 10px rgba(3,10,30,.55))}
-  @media (min-width:721px){:global(.page:has(main.one) .mast nav){padding:0 22px;border-radius:999px;background:rgba(9,20,44,.84);min-height:46px;align-self:center}}
-  :global(.page:has(main.one) .mast nav a){color:var(--ink)}
-  .one{position:relative;z-index:2;flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(18px,2.4vh,28px);display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(20px,3.6vh,40px)}
-  .one-copy{align-self:center;max-width:560px;padding:clamp(26px,3vw,40px);border-radius:18px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);box-shadow:0 24px 60px -30px rgba(3,10,30,.6)}
-  .one h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(44px,4.8vw,70px);line-height:1}
-  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2vw,29px);line-height:1.22;color:var(--ink);max-width:22ch}
-  .one-sub{margin-top:clamp(24px,4vh,40px)}
-  html.motion .one-copy>*{animation:rise .9s var(--ease) both}
-  html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
-  html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-  /* three doors: the places worth going from here */
-  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px clamp(18px,2vw,28px) 14px;border-radius:14px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf)}
-  .doors a{display:grid;gap:4px;padding:16px clamp(14px,2vw,28px) 4px 0}
-  .doors a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(231,237,247,.14)}
-  .d-k{font-size:14px;color:var(--dim)}
-  .d-t{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(19px,1.6vw,23px);line-height:1.2;color:var(--ink);transition:color .35s var(--ease)}
-  .d-a{display:inline-block;transition:transform .35s var(--ease)}
-  .doors a:hover .d-t{color:var(--accent)}
-  .doors a:hover .d-a{transform:translateX(3px)}
-
-  .one-foot{justify-self:start;display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink);padding:8px 16px;border-radius:999px;background:rgba(9,20,44,.84)}
-  .one-foot a{color:var(--ink);transition:color .3s var(--ease)}
-  .one-foot a:hover{color:var(--ink)}
-
-  /* phones and short screens: same pieces, stacked, and the page may scroll if it has to */
-  @media (max-width:860px),(max-height:619px){
-    .scene{position:absolute;height:100%}
-    .scene-img{inset:0 0 auto 0;height:46svh}
-    .scene-img img{object-position:66% 50%}
-    .scene-shade{background:linear-gradient(180deg,rgba(6,18,48,.4) 0%,rgba(6,18,48,0) 16%)}
-    .scene{background:var(--bg)}
-    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:30svh;row-gap:16px}
-    .one-copy{padding:22px}
-    .doors{grid-template-columns:minmax(0,1fr);padding:4px 18px}
-    .doors a,.doors a+a{padding:12px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
-    .doors a:last-child{border-bottom:0}
-    .one-foot{background:none;padding:0;color:var(--dim)}
-  }
+  @media (prefers-reduced-motion:reduce){ .bg video{display:none} }
 </style>
