@@ -1,0 +1,72 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+const ventures = [
+  { name: "Let’s Chat", url: "https://letschatmarketing.com", domain: "letschatmarketing.com", mark: "letschat",
+    desc: "Websites and Google listings for local businesses, fixed and then kept working.", status: "Marketing company" },
+  { name: "Cura", url: "https://curadental.co", domain: "curadental.co", mark: "cura",
+    desc: "An AI front desk built for dental practices.", status: "On hold for now" },
+  { name: "ScamCapital", url: "https://scamcapital.com", domain: "scamcapital.com", mark: "scamcapital",
+    desc: "Plain-English case files on how specific scams work, step by step.", status: "Live directory" },
+  { name: "Computer Input", url: "https://computerinput.com", domain: "computerinput.com", mark: "computerinput",
+    desc: "My parents’ cabling and networking firm. I run the marketing and Jackie, their AI receptionist.", status: "Family business" },
+];
+
+---
+
+<BaseLayout title="What I’m building · David Russell" description="The companies David Russell builds and runs, plus the family business he markets.">
+  <Header />
+  <main class="home">
+    <section class="sec ventures" id="ventures"><div class="wrap">
+      <div class="sechead reveal"><div><h1>What I’m building</h1><p>The companies I build and run, plus the family business I market.</p></div></div>
+      <ul class="vlist">
+        {ventures.map((v) => (
+          <li class={`reveal${v.mark === "computerinput" ? " family" : ""}`}>
+            <a class="v-main" href={v.url} target="_blank" rel="noopener">
+              <span class="v-mark" aria-hidden="true" style={`--m:url(/assets/marks/${v.mark}-base.png)`}></span>
+              <span class="v-name">{v.name}</span>
+              <span class="v-st">{v.status}</span>
+              <span class="v-desc">{v.desc}</span>
+              <span class="v-go">{v.domain} <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div></section>
+
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .home .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+  .home h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);line-height:1.02;font-size:clamp(40px,5vw,64px)}
+  .sec .wrap{padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,96px)}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .sechead>div{display:grid;gap:10px}
+  .sechead p{color:var(--dim);max-width:60ch;font-size:17px}
+  /* ventures: editorial rows on a raised field that runs edge to edge */
+  .vlist{list-style:none;margin-top:8px}
+  .vlist li{position:relative;border-bottom:1px solid var(--line)}
+  .v-main{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) minmax(0,210px);column-gap:clamp(16px,2.6vw,40px);row-gap:2px;align-items:baseline;padding:clamp(24px,3vw,34px) 0}
+  .v-mark{grid-column:1;grid-row:1 / span 2;align-self:center;width:40px;height:40px;background:var(--dim);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .45s var(--ease)}
+  .v-main:hover .v-mark{background:var(--accent)}
+  .v-name{grid-column:2;grid-row:1;font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(24px,2.4vw,32px);line-height:1.1;transition:color .35s var(--ease)}
+  .v-main:hover .v-name{color:var(--accent)}
+  .v-st{grid-column:2;grid-row:2;font-size:14.5px;color:var(--faint)}
+  .v-desc{grid-column:3;grid-row:1 / span 2;color:var(--dim);font-size:17px;max-width:48ch;align-self:center}
+  .v-go{grid-column:4;grid-row:1 / span 2;align-self:center;justify-self:end;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .v-go span{display:inline-block;transition:transform .35s var(--ease)}
+  .v-main:hover .v-go span{transform:translateX(3px)}
+  .v-extra{display:inline-block;margin:-10px 0 clamp(22px,3vw,30px) calc(40px + clamp(16px,2.6vw,40px));font-size:15px}
+  .vlist li.family{border-bottom:0}
+  .vlist li.family::before{content:"";display:block;height:clamp(18px,2.4vw,28px);border-bottom:1px solid var(--line);margin-bottom:-1px}
+  @media (max-width:900px){
+    .v-main{grid-template-columns:40px minmax(0,1fr);row-gap:6px}
+    .v-desc,.v-go{grid-column:2;grid-row:auto;justify-self:start}
+    .v-desc{margin-top:8px}
+  }
+
+</style>

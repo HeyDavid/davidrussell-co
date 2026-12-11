@@ -42,11 +42,15 @@ const socialImage = new URL(image, Astro.site ?? "https://davidrussell.co").toSt
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-sig-32.png">
 <link rel="icon" type="image/x-icon" href="/assets/favicon-sig.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-sig.png">
-<meta name="theme-color" content="#ffffff">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A1424">
+<meta name="color-scheme" content="dark">
+<script is:inline>
+  /* motion is on unless the visitor asks for reduced motion */
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("motion");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <script is:inline type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "374371c09f5d4d4b83fe5e0a2f55cbc6"}'></script>
 <!-- Umami analytics, self-hosted; CF beacon kept as redundancy -->
@@ -61,18 +65,17 @@ const socialImage = new URL(image, Astro.site ?? "https://davidrussell.co").toSt
 </div>
 
 <script is:inline>
-  /* gentle reveal from a visible resting state: nothing is hidden if this never runs */
   (function(){
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;
-    var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-    els.forEach(function(el){ if (el.getBoundingClientRect().top > window.innerHeight * 0.92) el.classList.add("pending"); });
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.remove("pending"); obs.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    els.forEach(function(el){ if (el.classList.contains("pending")) obs.observe(el); });
+    /* reveal: content is visible by default; only things below the fold wait for the viewport */
+    var motion=document.documentElement.classList.contains("motion");
+    if(motion && "IntersectionObserver" in window){
+      var els=[].slice.call(document.querySelectorAll(".reveal"));
+      var obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); obs.unobserve(e.target); } }); },{rootMargin:"0px 0px -8% 0px",threshold:0.06});
+      els.forEach(function(el){ if(el.getBoundingClientRect().top>innerHeight*0.94){ el.classList.add("wait"); obs.observe(el); } });
+    }
   })();
 </script>
+<script is:inline src="/assets/ink.js" defer></script>
 
 </body>
 </html>
