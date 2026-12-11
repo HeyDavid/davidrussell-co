@@ -42,7 +42,7 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
         <video muted playsinline loop preload="none" poster="/assets/home-glades-1600.jpg" data-src="/assets/home-glades-loop.mp4"></video>
       </div>
       <div class="wrap s-copy">
-        {latest && <a class="essay" href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
+        {latest && <a class="latest" href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
           <span class="k">Latest essay</span>
           <span class="t">{latest.data.title} <span class="a" aria-hidden="true">&rarr;</span></span>
         </a>}
@@ -121,12 +121,12 @@ const description = "David Russell runs Let’s Chat Marketing in South Florida 
   .next:hover{color:#1f4a5c}
 
   .s-glades{justify-content:flex-start}
-  .s-glades .s-copy{flex:1}
-  .essay{display:grid;gap:6px;max-width:20ch}
+  .s-glades .s-copy{flex:1;padding-top:calc(var(--sig-h) + 18vh)}
+  .latest{display:grid;gap:6px;max-width:min(980px,100%)}
   .k{font-size:16px;font-weight:600;color:#2b4652}
   .t{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;font-size:clamp(40px,4.8vw,72px);line-height:1.02;color:var(--ink-d)}
   .a{display:inline-block;transition:transform .35s var(--ease)}
-  .essay:hover .a,.doors a:hover .a{transform:translateX(4px)}
+  .latest:hover .a,.doors a:hover .a{transform:translateX(4px)}
   .doors{margin-top:clamp(28px,5vh,52px);display:flex;flex-wrap:wrap;gap:12px 36px}
   .doors a{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(19px,1.6vw,23px);color:var(--ink-d);border-bottom:2px solid rgba(15,36,48,.28);padding-bottom:4px;transition:border-color .3s var(--ease)}
   .doors a:hover{border-color:var(--ink-d)}
