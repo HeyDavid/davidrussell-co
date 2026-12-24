@@ -13,111 +13,130 @@ const title = "David Russell";
 const description = "David Russell runs Let’s Chat Marketing in South Florida and writes about AI, work and living well.";
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image="/og/home-2026-12.jpg">
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/assets/glades-top-1672.jpg" imagesrcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" imagesizes="100vw">
+    <link rel="preload" as="image" href="/assets/home-glades-1600.jpg" imagesrcset="/assets/home-glades-960.jpg 960w, /assets/home-glades-1600.jpg 1600w" imagesizes="100vw">
     <script type="application/ld+json" is:inline>{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidrussell.co/#person","name":"David Russell","url":"https://davidrussell.co/","jobTitle":"Founder, Let's Chat Marketing","sameAs":["https://www.linkedin.com/in/heydavidr/","https://github.com/HeyDavid"]},{"@type":"WebSite","@id":"https://davidrussell.co/#website","url":"https://davidrussell.co/","name":"David Russell","publisher":{"@id":"https://davidrussell.co/#person"}}]}</script>
   </Fragment>
 
-  <div class="scene" aria-hidden="true">
-    <div class="scene-img">
-      <img src="/assets/glades-top-1672.jpg" srcset="/assets/glades-top-1000.jpg 1000w, /assets/glades-top-1672.jpg 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-    </div>
-    <div class="scene-shade"></div>
-  </div>
-
   <Header />
-  <main class="one">
-    <div class="one-copy">
-      <h1>Hi, I’m David.</h1>
-      <p class="lede">I run a marketing company and write about AI, work and living well.</p>
-      <div class="one-sub"><Subscribe location="home" variant="hero" /></div>
+  <!-- One screen that doesn't scroll: the Everglades plays quietly behind a hello, the email list
+       and the ways in. The scene itself (what moves, the easter egg) is the next step once David picks it. -->
+  <main class="home">
+    <div class="bg" aria-hidden="true">
+      <img src="/assets/home-glades-1600.jpg" srcset="/assets/home-glades-960.jpg 960w, /assets/home-glades-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <video muted playsinline loop preload="none" poster="/assets/home-glades-1600.jpg" data-src="/assets/home-glades-loop.mp4"></video>
     </div>
 
-    <nav class="doors" aria-label="Start here">
-      {latest && <a href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
-        <span class="d-k">Latest essay</span>
-        <span class="d-t">{latest.data.title} <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>}
-      <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">
-        <span class="d-k">My company</span>
-        <span class="d-t">Let’s Chat Marketing <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">
-        <span class="d-k">Hire me</span>
-        <span class="d-t">Work with me <span class="d-a" aria-hidden="true">&rarr;</span></span>
-      </a>
-    </nav>
+    <div class="wrap stage">
+      <div class="hello">
+        <h1>Hi, I’m David.</h1>
+        <p class="lede">I run a marketing company in South Florida and write about AI, work and living well.</p>
+        <div class="cta"><Subscribe location="home" variant="hero" /></div>
+      </div>
 
-    <footer class="one-foot">
-      <span>South Florida</span>
+      <nav class="ways" aria-label="Start here">
+        {latest && <a class="latest" href={`/writing/${latest.id}/`} data-umami-event="door_click" data-umami-event-door="essay">
+          <span class="k">New essay</span>
+          <span class="t">{latest.data.title} <span class="a" aria-hidden="true">&rarr;</span></span>
+        </a>}
+        <a href="/writing/">All writing <span class="a" aria-hidden="true">&rarr;</span></a>
+        <a href="https://letschatmarketing.com" target="_blank" rel="noopener" data-umami-event="door_click" data-umami-event-door="letschat">Let’s Chat Marketing <span class="a" aria-hidden="true">&rarr;</span></a>
+        <a href="/work-with-me/marketing/" data-umami-event="door_click" data-umami-event-door="work">Work with me <span class="a" aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+
+    <footer class="wrap foot-line">
       <a href="mailto:david@letschatmarketing.com">Email</a>
       <a href="https://www.linkedin.com/in/heydavidr/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="/rss.xml">RSS</a>
     </footer>
   </main>
 
+  <script>
+    /* The still picture paints first; the slow loop fades in once it can play, and only for
+       visitors who haven't asked for less motion. It pauses while the tab is hidden. */
+    const v = document.querySelector<HTMLVideoElement>('.home video');
+    if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('on')).catch(() => {}); };
+      ('requestIdleCallback' in window) ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 400);
+      document.addEventListener('visibilitychange', () => { document.hidden ? v.pause() : v.play().catch(() => {}); });
+    }
+  </script>
 </BaseLayout>
 
 <style>
-  /* the whole page is one screen on laptops and desktops */
-  :global(html:has(main.one)){height:100%}
-  :global(body:has(main.one)){min-height:100%;background:var(--bg)}
-  :global(.page:has(main.one)){position:relative;min-height:100svh;display:flex;flex-direction:column}
-  @media (min-width:861px) and (min-height:620px){
-    :global(html:has(main.one)),:global(body:has(main.one)){overflow:hidden}
-    :global(.page:has(main.one)){height:100svh}
+  /* the header floats over the picture; the page is exactly one screen tall on laptops */
+  :global(html:has(main.home)),:global(body:has(main.home)){background:#dbe7ee}
+  :global(.page:has(main.home) .mast){position:fixed;left:0;right:0;top:0;margin-bottom:0;--sig:#0f2430}
+  :global(.page:has(main.home) .mast::before){display:none}
+  :global(.page:has(main.home) .mast nav a),:global(.page:has(main.home) .mast nav a.cta){color:#0f2430;font-weight:600}
+  :global(.page:has(main.home) .mast-menu span),:global(.page:has(main.home) .mast-menu span::before),:global(.page:has(main.home) .mast-menu span::after){background:#0f2430}
+  :global(.page:has(main.home) .mast-menu.open span){background:transparent}
+  :global(main.home + .foot){display:none}
+
+  .home{--ink-d:#0f2430;color:var(--ink-d);position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+  .bg{position:absolute;inset:0;z-index:-1}
+  .bg img,.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .bg video{opacity:0;transition:opacity 1.6s var(--ease)}
+  .bg video.on{opacity:1}
+  /* daylight wash: strong behind the words on the left, gone by the middle; a light band at the
+     foot so the small links read over the grass */
+  .bg::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(242,247,249,.74) 0%,rgba(242,247,249,.5) 34%,rgba(242,247,249,0) 60%),
+    linear-gradient(0deg,rgba(242,247,249,.55) 0%,rgba(242,247,249,0) 16%)}
+
+  .wrap{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .stage{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,80px);align-items:end;
+    padding-top:calc(var(--sig-h) * var(--sig-k) + 36px);padding-bottom:clamp(20px,4vh,44px)}
+  .hello{align-self:center}
+
+  h1{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;font-size:clamp(56px,7.2vw,112px);line-height:.95;color:var(--ink-d)}
+  .lede{margin-top:clamp(14px,2vh,22px);font-family:var(--disp);font-weight:600;letter-spacing:-.02em;font-size:clamp(21px,1.9vw,28px);line-height:1.22;max-width:27ch;color:#18323e}
+  .cta{margin-top:clamp(22px,4vh,40px);max-width:520px}
+  .cta :global(.subbox.hero){gap:12px}
+  .cta :global(.subbox.hero h2.sub-h){color:var(--ink-d)!important;font-weight:700!important;font-size:19px!important}
+  .cta :global(.subbox.hero .subbox-copy p){color:#22404d!important;font-size:16px!important;margin-top:4px!important}
+  .cta :global(.subbox.hero .subform input){background:rgba(255,255,255,.9)!important;border:1px solid rgba(15,36,48,.26)!important;color:var(--ink-d)!important}
+  .cta :global(.subbox.hero .subform input::placeholder){color:#5a717c!important}
+  .cta :global(.subbox.hero .subform button){background:var(--ink-d)!important;color:#fff!important;font-weight:700!important}
+  .cta :global(.subbox.hero .subform button:hover){background:#1f4a5c!important}
+  .cta :global(.subbox.hero .subnote){color:#22404d!important}
+
+  /* the ways in: a frosted card at the lower right, so the links never sit on busy grass */
+  .ways{display:grid;gap:2px;padding:clamp(18px,2vw,26px);border-radius:22px;background:rgba(246,250,251,.8);
+    -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 18px 50px -24px rgba(15,36,48,.45);border:1px solid rgba(255,255,255,.6)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ways{background:rgba(246,250,251,.94)}}
+  .ways a{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(17px,1.35vw,20px);color:var(--ink-d);padding:11px 4px;border-top:1px solid rgba(15,36,48,.12)}
+  .ways a:first-child{border-top:0}
+  .ways a.latest{display:grid;gap:4px;padding:4px 4px 16px}
+  .k{font-family:var(--grot);font-size:14px;font-weight:600;letter-spacing:0;color:#2f5361}
+  .t{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:clamp(24px,2.2vw,32px);line-height:1.08;letter-spacing:-.03em}
+  .a{display:inline-block;transition:transform .35s var(--ease)}
+  .ways a:hover .a{transform:translateX(4px)}
+  .ways a:hover{color:#1f4a5c}
+
+  .foot-line{display:flex;gap:22px;flex-wrap:wrap;padding-bottom:clamp(14px,2.4vh,24px);font-size:14px;font-weight:600}
+  .foot-line a{color:var(--ink-d)}
+  .foot-line a:hover{text-decoration:underline}
+
+  html.motion .hello>*,html.motion .ways{animation:rise 1s var(--ease) both}
+  html.motion .hello>*:nth-child(2){animation-delay:.08s}
+  html.motion .hello>*:nth-child(3){animation-delay:.16s}
+  html.motion .ways{animation-delay:.28s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* short laptop screens: tighten so it still fits one screen */
+  @media (min-width:721px) and (max-height:760px){
+    h1{font-size:clamp(52px,6.2vw,92px)}
+    .cta :global(.subbox.hero .subbox-copy p){display:none}
   }
-
-  /* scene: the photo fills the screen, shaded on the left so the words sit on calm water */
-  /* scene: the illustration fills the screen and stays still; only the small creatures move */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#2f8f86}
-  .scene-img{position:absolute;inset:0}
-  .scene-img img{width:100%;height:100%;object-fit:cover;object-position:12% 50%}
-  html.motion .scene-img img{animation:fadein 1.2s var(--ease) both}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  .scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,48,.42) 0%,rgba(6,18,48,0) 15%)}
-
-  :global(.page:has(main.one) .mast){position:relative;z-index:4}
-  :global(.page:has(main.one) .mast .sig){filter:drop-shadow(0 2px 10px rgba(3,10,30,.55))}
-  @media (min-width:721px){:global(.page:has(main.one) .mast nav){padding:0 22px;border-radius:999px;background:rgba(9,20,44,.84);min-height:46px;align-self:center}}
-  :global(.page:has(main.one) .mast nav a){color:var(--ink)}
-  .one{position:relative;z-index:2;flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(18px,2.4vh,28px);display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(20px,3.6vh,40px)}
-  .one-copy{align-self:center;max-width:560px;padding:clamp(26px,3vw,40px);border-radius:18px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);box-shadow:0 24px 60px -30px rgba(3,10,30,.6)}
-  .one h1{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(44px,4.8vw,70px);line-height:1}
-  .lede{margin-top:14px;font-family:var(--disp);font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2vw,29px);line-height:1.22;color:var(--ink);max-width:22ch}
-  .one-sub{margin-top:clamp(24px,4vh,40px)}
-  html.motion .one-copy>*{animation:rise .9s var(--ease) both}
-  html.motion .one-copy>*:nth-child(2){animation-delay:.08s}
-  html.motion .one-copy>*:nth-child(3){animation-delay:.16s}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-  /* three doors: the places worth going from here */
-  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px clamp(18px,2vw,28px) 14px;border-radius:14px;background:rgba(9,20,44,.84);--bf:blur(10px);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf)}
-  .doors a{display:grid;gap:4px;padding:16px clamp(14px,2vw,28px) 4px 0}
-  .doors a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(231,237,247,.14)}
-  .d-k{font-size:14px;color:var(--dim)}
-  .d-t{font-family:var(--disp);font-weight:var(--disp-w);letter-spacing:var(--disp-track);font-size:clamp(19px,1.6vw,23px);line-height:1.2;color:var(--ink);transition:color .35s var(--ease)}
-  .d-a{display:inline-block;transition:transform .35s var(--ease)}
-  .doors a:hover .d-t{color:var(--accent)}
-  .doors a:hover .d-a{transform:translateX(3px)}
-
-  .one-foot{justify-self:start;display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink);padding:8px 16px;border-radius:999px;background:rgba(9,20,44,.84)}
-  .one-foot a{color:var(--ink);transition:color .3s var(--ease)}
-  .one-foot a:hover{color:var(--ink)}
-
-  /* phones and short screens: same pieces, stacked, and the page may scroll if it has to */
-  @media (max-width:860px),(max-height:619px){
-    .scene{position:absolute;height:100%}
-    .scene-img{inset:0 0 auto 0;height:46svh}
-    .scene-img img{object-position:66% 50%}
-    .scene-shade{background:linear-gradient(180deg,rgba(6,18,48,.4) 0%,rgba(6,18,48,0) 16%)}
-    .scene{background:var(--bg)}
-    .one{grid-template-rows:auto auto auto;align-content:end;padding-top:30svh;row-gap:16px}
-    .one-copy{padding:22px}
-    .doors{grid-template-columns:minmax(0,1fr);padding:4px 18px}
-    .doors a,.doors a+a{padding:12px 0;border-left:0;border-bottom:1px solid rgba(231,237,247,.14)}
-    .doors a:last-child{border-bottom:0}
-    .one-foot{background:none;padding:0;color:var(--dim)}
+  /* phones: stack, words in the sky at the top, wash runs top to bottom, the card follows */
+  @media (max-width:720px){
+    .stage{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:calc(var(--sig-h) * var(--sig-k) + 24px)}
+    .bg::after{background:linear-gradient(180deg,rgba(242,247,249,.78) 0%,rgba(242,247,249,.5) 50%,rgba(242,247,249,.1) 80%)}
+    .bg img,.bg video{object-position:30% 50%}
+    h1{font-size:clamp(46px,13vw,64px)}
   }
+  @media (prefers-reduced-motion:reduce){ .bg video{display:none} }
 </style>
