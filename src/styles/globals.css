@@ -9,12 +9,12 @@
   color-scheme:light;
   /* Daylight (Dec 11 2026): pale sky ground and deep water ink, to match the beach and Everglades home */
   --bg:#EEF3F5; --bg2:#E3ECF0; --bg3:#D5E3E9; --glass:rgba(238,243,245,.92);
-  --ink:#0F2430; --ink-soft:#2B4652; --dim:#486270; --faint:#667F8B;
+  --ink:#0F2430; --ink-soft:#264250; --dim:#3D5763; --faint:#546D79;
   --line:rgba(15,36,48,.16); --line-soft:rgba(15,36,48,.08); --line-strong:rgba(15,36,48,.3);
   --accent:#0B6B78; --accent-deep:#08515B; --on-accent:#FFFFFF;
   --band:#0F2430; --band-ink:#EEF3F5; --band-dim:#A9BEC7; --band-line:rgba(238,243,245,.16);
   --sig:#0F2430; --band-sig:#EEF3F5;
-  --disp:"Funnel Display","Segoe UI",Arial,sans-serif; --disp-w:600; --disp-track:-.025em;
+  --disp:"Funnel Display","Segoe UI",Arial,sans-serif; --disp-w:700; --disp-track:-.03em;
   --grot:"Funnel Sans","Segoe UI",Arial,sans-serif;
 }
 :root{
@@ -78,7 +78,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .mast-brand{display:block;flex:none}
 .mast .sig{transform-origin:0 0;transform:scale(calc(var(--sig-k) - (var(--sig-k) - 1) * var(--p,0)));will-change:transform}
 .mast nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);font-size:15.5px;font-weight:500;min-height:var(--sig-h);transform:translateY(calc(var(--sig-h) * (var(--sig-k) - 1) / 2 * (1 - var(--p,0))))}
-.mast nav a{position:relative;color:var(--dim);padding:6px 0}
+.mast nav a{position:relative;color:var(--ink-soft);font-weight:600;padding:6px 0}
 .mast nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .mast nav a:hover{color:var(--ink)}
 .mast nav a:hover::after,.mast nav a.on::after{transform:scaleX(1);transform-origin:left}
@@ -122,8 +122,12 @@ html.motion .reveal.wait.in{opacity:1;transform:none}
 .dateline{font-size:14px;font-weight:600;color:var(--dim);letter-spacing:.01em}
 .dateline b{font-weight:var(--disp-w)}
 
+/* Small label above page headlines and the "Home" back link: hidden Dec 24 (the large signature is the way home;
+   David dislikes small labels over headings). Markup kept so this is a one-line undo. */
+.work-head .dateline,.work>.back,.essay>.back{display:none}
+
 /* Big page headline */
-.essay>h1,.work>h1,.work-head h1{font-family:var(--disp);font-weight:var(--disp-w);font-size:clamp(38px,6vw,68px);letter-spacing:-.012em;line-height:1.05;color:var(--ink);margin-bottom:20px}
+.essay>h1,.work>h1,.work-head h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6.2vw,78px);letter-spacing:-.035em;line-height:1.02;color:var(--ink);margin-bottom:20px}
 .work-head h1 em{font-style:normal;color:var(--accent)}
 .essay .lede,.work-lede{font-family:var(--grot);font-size:clamp(19px,2.1vw,23px);line-height:1.5;color:var(--ink-soft);max-width:54ch;margin-bottom:34px}
 .work-head{margin-bottom:clamp(30px,5vw,48px)}
@@ -201,7 +205,7 @@ html.motion .reveal.wait.in{opacity:1;transform:none}
 .entry-dateline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;font-weight:500;color:var(--faint);margin-bottom:8px}
 .entry-format{color:var(--dim);font-weight:600}
 .entry-dateline .sep{color:var(--line-strong)}
-.entry-title{font-family:var(--disp);font-weight:var(--disp-w);font-size:clamp(23px,3vw,33px);letter-spacing:-.012em;line-height:1.12;color:var(--ink)}
+.entry-title{font-family:var(--disp);font-weight:var(--disp-w);font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.12;color:var(--ink)}
 .entry>a:hover .entry-title{color:var(--accent)}
 .entry-dek{font-size:16px;line-height:1.5;color:var(--ink-soft);margin-top:7px;max-width:62ch}
 
