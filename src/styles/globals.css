@@ -124,7 +124,7 @@ html.motion .reveal.wait.in{opacity:1;transform:none}
 
 /* Small label above page headlines and the "Home" back link: hidden Dec 24 (the large signature is the way home;
    David dislikes small labels over headings). Markup kept so this is a one-line undo. */
-.work-head .dateline,.work>.back,.essay>.back{display:none}
+.work-head .dateline,.work>.back,.essay>.back{display:none!important}
 
 /* Big page headline */
 .essay>h1,.work>h1,.work-head h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6.2vw,78px);letter-spacing:-.035em;line-height:1.02;color:var(--ink);margin-bottom:20px}
